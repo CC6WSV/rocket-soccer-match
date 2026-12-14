@@ -19,35 +19,150 @@
     .timer-controls button:hover, .timer-controls button.active { background: #2d7ece; border-color: #e6f4ff; }
     .controls { position: fixed; z-index: 2; bottom: 16px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 24px); padding: 9px 15px; border: 1px solid #ffffff30; border-radius: 10px; background: #091526c9; color: #deebfa; text-align: center; white-space: nowrap; }
     #boost { position: fixed; z-index: 2; right: 20px; bottom: 18px; width: 150px; padding: 9px 11px; border: 1px solid #ffd76a; border-radius: 10px; background: #111b27d9; color: #ffe994; font-weight: 800; letter-spacing: .08em; text-align: center; }
-    #boost-meter { height: 8px; margin-top: 6px; overflow: hidden; border-radius: 4px; background: #4b4325; }
-    #boost-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #f4a825, #fff18a); transition: width .1s linear; }
+    #orange-boost { position: fixed; z-index: 2; right: 20px; bottom: 88px; width: 150px; padding: 9px 11px; border: 1px solid #ff9d58; border-radius: 10px; background: #111b27d9; color: #ffd4a5; font-weight: 800; letter-spacing: .08em; text-align: center; }
+    #orange-boost[hidden] { display: none; }
+    #powerup { position: fixed; z-index: 2; right: 20px; bottom: 158px; width: 150px; padding: 9px 10px; border: 1px solid #c27cff; border-radius: 10px; background: #211237df; color: #f1d2ff; font-weight: 900; font-size: 12px; letter-spacing: .07em; text-align: center; box-shadow: 0 0 16px #954cff33; }
+    #powerup[hidden] { display: none; }
+    #powerup-name { display: block; margin-top: 3px; color: #fff3ad; font-size: 15px; letter-spacing: .02em; }
+    #boost-meter, .boost-meter { height: 8px; margin-top: 6px; overflow: hidden; border-radius: 4px; background: #4b4325; }
+    #boost-fill, .boost-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #f4a825, #fff18a); transition: width .1s linear; }
     #speed { position: fixed; z-index: 2; left: 20px; bottom: 18px; padding: 9px 12px; border: 1px solid #a8d3eb; border-radius: 10px; background: #111b27d9; color: #e9f8ff; font-weight: 800; letter-spacing: .06em; text-align: center; }
     #speed-value { display: block; font-size: 24px; line-height: 1; color: #8ae0ff; }
+    #wall-ride { position: fixed; z-index: 2; left: 20px; bottom: 82px; min-width: 126px; padding: 7px 10px; border: 1px solid #6b8baa; border-radius: 8px; background: #111b27d9; color: #b9d5ed; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-align: center; }
+    #wall-ride.active { border-color: #7cf0ff; color: #c8fbff; box-shadow: 0 0 15px #3bc9e766; }
+    #wall-meter { height: 5px; margin-top: 5px; overflow: hidden; border-radius: 4px; background: #274354; }
+    #wall-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #4eb6ff, #a9fbff); transition: width .08s linear; }
+    #mode-indicator { position: fixed; z-index: 2; top: 18px; left: 20px; padding: 8px 11px; border: 1px solid #c178ff; border-radius: 8px; background: #201338df; color: #edcffd; font-size: 12px; font-weight: 950; letter-spacing: .1em; }
+    #mode-indicator[hidden] { display: none; }
+    #split-divider { position: fixed; z-index: 2; top: 0; bottom: 0; left: 50%; width: 2px; background: linear-gradient(#67baff, #fff4bd 50%, #ff9d57); box-shadow: 0 0 12px #d9f5ff; pointer-events: none; }
+    #split-divider[hidden] { display: none; }
+    #split-divider::before, #split-divider::after { position: fixed; top: 14px; padding: 6px 9px; border-radius: 7px; background: #071321d9; font-size: 11px; font-weight: 950; letter-spacing: .1em; }
+    #split-divider::before { content: 'BLUE PLAYER'; right: calc(50% + 12px); color: #87d7ff; }
+    #split-divider::after { content: 'ORANGE PLAYER'; left: calc(50% + 12px); color: #ffc080; }
     #home-screen { position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; padding: 22px; background: radial-gradient(circle at 50% 38%, #19496bb8 0%, #0b1726d9 58%, #050b15f2 100%); backdrop-filter: blur(3px); transition: opacity .35s ease, visibility .35s ease; }
     #home-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .home-panel { width: min(92vw, 500px); padding: 35px; border: 1px solid #92d7ff8c; border-radius: 22px; background: linear-gradient(145deg, #152e49ed, #0a1423ee); box-shadow: 0 22px 70px #000a, inset 0 1px #ffffff24; text-align: center; }
+    .home-panel { width: min(92vw, 500px); max-height: calc(100vh - 28px); overflow-y: auto; padding: 35px; border: 1px solid #92d7ff8c; border-radius: 22px; background: linear-gradient(145deg, #152e49ed, #0a1423ee); box-shadow: 0 22px 70px #000a, inset 0 1px #ffffff24; text-align: center; }
     .home-panel h2 { margin: 0; color: #effaff; font-size: clamp(34px, 7vw, 58px); font-style: italic; letter-spacing: .04em; line-height: .94; text-shadow: 0 0 22px #52c7ff9c; }
     .home-panel p { margin: 18px 0 22px; color: #c8ddf0; line-height: 1.5; }
     .home-label { margin: 10px 0 9px; color: #ffdd79; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+    #username-input, #profile-password { width: min(100%, 290px); margin: 0 0 9px; padding: 10px 12px; border: 1px solid #759fc2; border-radius: 8px; outline: none; background: #0b1d31; color: #f3fbff; font: 700 16px system-ui, sans-serif; text-align: center; }
+    #username-input:focus, #profile-password:focus { border-color: #ffe283; box-shadow: 0 0 0 3px #ffca352b; }
+    #profile-button { margin: 0 3px 8px; padding: 7px 12px; border: 1px solid #a5dcff; border-radius: 7px; background: #17466a; color: #f0fbff; font: 800 12px system-ui, sans-serif; letter-spacing: .08em; cursor: pointer; }
+    #profile-status { min-height: 1.2em; margin: 0 0 11px; color: #9ed9ff; font-size: 11px; font-weight: 800; }
+    #second-player-fields[hidden] { display: none; }
+    .rank-preview { display: inline-flex; align-items: center; gap: 7px; margin: -8px 0 14px; color: #9fd8ff; font-size: 12px; font-weight: 900; letter-spacing: .1em; }
+    .rank-preview.orange { color: #ffc071; }
+    .rank-badge { position: relative; display: inline-grid; width: 32px; height: 34px; place-items: center; flex: 0 0 auto; color: #fff; text-shadow: 0 1px 2px #000; }
+    .rank-badge-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 2px #0009); }
+    .rank-badge-mark { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -40%); color: #fff; font-size: 9px; font-weight: 950; letter-spacing: -.06em; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+    .rank-badge.champion .rank-badge-mark { color: #f5dcff; font-size: 11px; letter-spacing: 0; text-shadow: 0 1px 2px #210344, 0 0 6px #d36cff; }
+    .leader-tier { display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; }
+    .leader-tier .rank-badge { width: 24px; height: 25px; }
+    .leader-tier .rank-badge-mark { font-size: 7px; }
+    .leader-tier-copy { white-space: nowrap; }
+    .leaderboard { margin: 20px auto 16px; max-width: 330px; padding: 12px 15px; border: 1px solid #80a8ca77; border-radius: 12px; background: #081728a8; text-align: left; }
+    .leaderboard h3 { margin: 0 0 7px; color: #ffe283; font-size: 12px; letter-spacing: .14em; text-align: center; }
+    #leaderboard-list { margin: 0; padding: 0; list-style: none; }
+    #leaderboard-list li { display: grid; grid-template-columns: 26px 1fr auto; gap: 6px; align-items: center; padding: 5px 0; border-top: 1px solid #ffffff16; color: #e6f4ff; font-size: 12px; }
+    #leaderboard-list li:first-child { border-top: 0; }
+    #leaderboard-list .leader-rank { color: #ffe283; font-weight: 950; }
+    #leaderboard-list .leader-tier { color: #9dcdf3; font-size: 10px; font-weight: 800; }
+    #credits { width: max-content; margin: 16px auto 8px; padding: 8px 14px; border: 1px solid #ffe070; border-radius: 999px; background: #3b2b10b8; color: #ffef9b; font-size: 13px; font-weight: 950; letter-spacing: .12em; }
+    .garage { margin: 8px auto 16px; max-width: 330px; padding: 12px 15px; border: 1px solid #d9a55e77; border-radius: 12px; background: #20160bb3; text-align: left; }
+    .garage h3 { margin: 0 0 7px; color: #ffdb82; font-size: 12px; letter-spacing: .14em; text-align: center; }
+    .upgrade-button { display: grid; width: 100%; grid-template-columns: 1fr auto; gap: 8px; align-items: center; margin-top: 7px; padding: 9px 10px; border: 1px solid #b9854e; border-radius: 8px; background: #33220f; color: #fff4d8; font: 700 12px system-ui, sans-serif; text-align: left; cursor: pointer; }
+    .upgrade-button strong { color: #ffe375; font-size: 11px; letter-spacing: .05em; text-align: right; }
+    .upgrade-button:disabled { opacity: .48; cursor: not-allowed; }
+    .loot-box { margin: 10px auto 16px; max-width: 330px; padding: 12px 15px; border: 1px solid #b479ff8a; border-radius: 12px; background: linear-gradient(145deg, #27114aaa, #130827ba); }
+    .loot-box h3 { margin: 0 0 6px; color: #e5bbff; font-size: 12px; letter-spacing: .14em; }
+    #loot-count { display: block; margin-bottom: 8px; color: #fff2b7; font-size: 13px; font-weight: 950; letter-spacing: .09em; }
+    #open-loot { width: 100%; padding: 9px 10px; border: 1px solid #e3b4ff; border-radius: 8px; background: linear-gradient(135deg, #7b28b8, #bc56ff); color: #fff; font: 900 12px system-ui, sans-serif; letter-spacing: .08em; cursor: pointer; }
+    #open-loot:disabled { opacity: .5; cursor: not-allowed; }
+    #loot-result { min-height: 1.2em; margin-top: 8px; color: #f2d6ff; font-size: 11px; font-weight: 800; }
+    #shop-button { width: min(100%, 290px); margin: 0 0 10px; padding: 11px 16px; border: 1px solid #e7c16d; border-radius: 9px; background: linear-gradient(135deg, #7d4b12, #c8841c); color: #fff8d8; font: 900 15px system-ui, sans-serif; letter-spacing: .11em; cursor: pointer; }
+    #shop-screen, #loot-opening { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; padding: 20px; background: #020712c7; backdrop-filter: blur(5px); }
+    #shop-screen[hidden], #loot-opening[hidden] { display: none; }
+    .shop-panel { width: min(92vw, 420px); padding: 24px; border: 1px solid #f3ce77; border-radius: 18px; background: linear-gradient(145deg, #3b260e, #11101a); box-shadow: 0 24px 70px #000b; text-align: center; }
+    .shop-panel h2 { margin: 0; color: #ffea9f; font-size: 30px; font-style: italic; letter-spacing: .1em; }
+    #shop-credit { display: block; margin: 7px 0 14px; color: #fff0a8; font-size: 13px; font-weight: 900; letter-spacing: .1em; }
+    .shop-item { display: grid; width: 100%; grid-template-columns: 1fr auto; gap: 8px; align-items: center; margin: 8px 0; padding: 11px; border: 1px solid #d4a64d; border-radius: 10px; background: #291a0c; color: #fff5d6; font: 800 13px system-ui, sans-serif; text-align: left; cursor: pointer; }
+    .shop-item strong { color: #ffdd74; font-size: 12px; text-align: right; }
+    .shop-item:disabled { opacity: .48; cursor: not-allowed; }
+    #shop-result { min-height: 1.3em; margin: 11px 0 4px; color: #f9d9a3; font-size: 12px; font-weight: 800; }
+    #close-shop { width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #f4d285; border-radius: 8px; background: #68411d; color: #fff7df; font: 850 13px system-ui, sans-serif; letter-spacing: .08em; cursor: pointer; }
+    .loot-opening-panel { display: grid; justify-items: center; width: min(90vw, 360px); padding: 30px; border: 1px solid #f0c4ff; border-radius: 20px; background: radial-gradient(circle, #4d1f7f, #130827 70%); box-shadow: 0 0 48px #ba50ff91; text-align: center; }
+    .loot-crate { width: 118px; height: 104px; margin: 13px 0; border: 6px solid #f0b5ff; border-radius: 16px; background: linear-gradient(135deg, #7217ad, #2a0758); box-shadow: inset 0 0 0 7px #b548ff, 0 0 24px #e66bff; transform: perspective(300px) rotateX(6deg); }
+    #loot-opening.play .loot-crate { animation: crate-shake .82s ease-in-out both; }
+    #loot-opening.reveal .loot-crate { animation: crate-pop .55s ease-out both; }
+    #loot-opening-result { min-height: 2.5em; color: #fff4b5; font-size: 17px; font-weight: 950; letter-spacing: .06em; }
+    @keyframes crate-shake { 0%, 100% { transform: perspective(300px) rotateX(6deg) translateX(0); } 18%, 54% { transform: perspective(300px) rotateX(6deg) translateX(-14px) rotateZ(-5deg); } 36%, 72% { transform: perspective(300px) rotateX(6deg) translateX(14px) rotateZ(5deg); } }
+    @keyframes crate-pop { 0% { transform: scale(1); filter: brightness(1); } 45% { transform: scale(1.25); filter: brightness(3); } 100% { transform: scale(.15); opacity: 0; filter: brightness(5); } }
+    .car-showroom { margin: 8px auto 15px; max-width: 360px; padding: 14px; border: 1px solid #69bde199; border-radius: 14px; background: linear-gradient(145deg, #102b43e8, #081525e8); box-shadow: inset 0 1px #ffffff1f, 0 9px 24px #0004; }
+    .car-showroom-top { display: grid; grid-template-columns: 42px 1fr 42px; gap: 8px; align-items: center; }
+    .garage-switch { height: 40px; border: 1px solid #7fc8ed; border-radius: 9px; background: #123959; color: #eaf9ff; font: 900 20px system-ui, sans-serif; cursor: pointer; }
+    .garage-switch:hover { background: #22628d; }
+    #garage-car-name { display: block; color: #fff3aa; font-size: 21px; font-weight: 950; font-style: italic; letter-spacing: .06em; }
+    #garage-car-status { display: block; margin-top: 3px; color: #91dfff; font-size: 11px; font-weight: 900; letter-spacing: .13em; }
+    .car-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 13px 0 10px; }
+    .car-stat { padding: 8px 4px; border: 1px solid #ffffff22; border-radius: 8px; background: #061525a8; color: #a8c8df; font-size: 10px; font-weight: 900; letter-spacing: .08em; }
+    .car-stat b { display: block; margin-top: 3px; color: #f2fbff; font-size: 16px; letter-spacing: .02em; }
+    #garage-car-action { width: 100%; padding: 10px 12px; border: 1px solid #ffe07b; border-radius: 8px; background: linear-gradient(135deg, #bd6b16, #e89a29); color: #fffdf2; font: 900 13px system-ui, sans-serif; letter-spacing: .08em; cursor: pointer; }
+    #garage-car-action:disabled { opacity: .5; cursor: not-allowed; }
+    #garage-button { width: min(100%, 290px); margin: 2px 0 12px; padding: 12px 16px; border: 1px solid #7bd9ff; border-radius: 9px; background: linear-gradient(135deg, #144f79, #217db0); box-shadow: 0 6px 18px #1c9dd24d; color: #f3fcff; font: 900 16px system-ui, sans-serif; letter-spacing: .12em; cursor: pointer; }
+    #garage-button:hover { filter: brightness(1.16); transform: translateY(-1px); }
+    #garage-screen { position: fixed; inset: 0; z-index: 7; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 50% 25%, #195a83c9, #06101edb 62%, #020711f2); backdrop-filter: blur(5px); }
+    #garage-screen[hidden] { display: none; }
+    .garage-screen-panel { width: min(92vw, 480px); max-height: calc(100vh - 36px); overflow-y: auto; padding: 24px; border: 1px solid #8fdcff; border-radius: 20px; background: linear-gradient(155deg, #173b58f5, #071322f7); box-shadow: 0 26px 80px #000c, inset 0 1px #ffffff29; text-align: center; }
+    .garage-screen-panel h2 { margin: 0 0 4px; color: #ffea9a; font-size: 31px; font-style: italic; letter-spacing: .1em; }
+    .garage-screen-panel > p { margin: 0 0 13px; color: #bcd8eb; font-size: 13px; }
+    #garage-preview { min-height: 210px; margin: 0 auto 12px; overflow: hidden; border: 1px solid #85d5ff73; border-radius: 14px; background: radial-gradient(ellipse at 50% 55%, #1c6d9790, #081525 72%); box-shadow: inset 0 0 36px #03101ccc; }
+    #garage-preview canvas { display: block; width: 100%; height: 210px; }
+    #close-garage { width: 100%; margin-top: 12px; padding: 10px; border: 1px solid #a4d7f2; border-radius: 8px; background: #123b5a; color: #f0fbff; font: 850 13px system-ui, sans-serif; letter-spacing: .08em; cursor: pointer; }
     .home-times { display: flex; justify-content: center; gap: 8px; margin-bottom: 22px; }
     .home-times button { min-width: 78px; padding: 10px 12px; border: 1px solid #82b6db; border-radius: 8px; background: #102945; color: #eaf6ff; font: inherit; font-weight: 750; cursor: pointer; }
     .home-times button:hover, .home-times button.active { border-color: #ffe283; background: #a35c14; color: #fff8dc; }
     #play-button { width: min(100%, 290px); padding: 14px 18px; border: 0; border-radius: 9px; background: linear-gradient(135deg, #ffb72b, #e3641c); box-shadow: 0 5px 20px #e8782757; color: #fff; font: 900 19px system-ui, sans-serif; letter-spacing: .1em; cursor: pointer; }
     #play-button:hover { filter: brightness(1.16); transform: translateY(-1px); }
+    #settings-button { width: min(100%, 290px); margin-top: 9px; padding: 10px 16px; border: 1px solid #8bc4e6; border-radius: 9px; background: #102945; color: #eaf6ff; font: 800 14px system-ui, sans-serif; letter-spacing: .1em; cursor: pointer; }
+    #settings-button:hover { background: #1b4b74; }
+    #settings-modal { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 20px; background: #020914aa; backdrop-filter: blur(4px); }
+    #settings-modal[hidden] { display: none; }
+    .settings-panel { width: min(92vw, 380px); padding: 25px; border: 1px solid #91d2fa; border-radius: 17px; background: linear-gradient(145deg, #193b5a, #091424); box-shadow: 0 22px 70px #000a; text-align: center; }
+    .settings-panel h2 { margin: 0 0 18px; color: #fff2b4; font-size: 25px; letter-spacing: .08em; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; padding: 12px; border: 1px solid #ffffff22; border-radius: 9px; background: #07172880; color: #e9f8ff; font-weight: 800; }
+    .setting-row .custom-options { margin: 0; }
+    .setting-row select { max-width: 174px; padding: 7px 8px; border: 1px solid #84b8d9; border-radius: 7px; background: #0b1d31; color: #f4fbff; font: 700 12px system-ui, sans-serif; }
+    #close-settings { width: 100%; margin-top: 10px; padding: 10px; border: 1px solid #ffd978; border-radius: 8px; background: #58391b; color: #fff4c9; font: 800 14px system-ui, sans-serif; cursor: pointer; }
     .custom-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 15px; }
     .custom-options button { padding: 7px 9px; border: 1px solid #6086a8; border-radius: 7px; background: #102945; color: #eaf6ff; font: 12px system-ui, sans-serif; cursor: pointer; }
     .custom-options button:hover, .custom-options button.active { border-color: #ffe283; background: #315a7e; color: #fff; }
     .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 4px; border: 1px solid #fff9; border-radius: 50%; }
     #home-button { position: fixed; z-index: 3; top: 18px; right: 20px; padding: 9px 13px; border: 1px solid #ffdc78; border-radius: 8px; background: #142b45ed; color: #fff0af; font: 800 13px system-ui, sans-serif; letter-spacing: .07em; cursor: pointer; }
     #home-button[hidden] { display: none; }
+    #goal-celebration { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; overflow: hidden; opacity: 0; transform: scale(.74); transition: opacity .12s ease, transform .12s ease; }
+    #goal-celebration.show { opacity: 1; transform: scale(1); }
+    #goal-celebration.galaxy::before { content: ''; position: absolute; width: min(92vw, 920px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #ffffff66 0 1%, #886bff55 8%, #134cf633 25%, #07113200 58%), repeating-radial-gradient(ellipse at center, #ffcc5055 0 1px, transparent 2px 27px); filter: blur(1px); animation: galaxy-spin 1.7s ease-out both; }
+    #goal-celebration.fireworks::before { content: ''; position: absolute; width: min(88vw, 780px); aspect-ratio: 1; background: repeating-conic-gradient(from 0deg, #ffda59 0 4deg, transparent 5deg 25deg, #ff50b9 26deg 30deg, transparent 31deg 58deg, #58cfff 59deg 64deg, transparent 65deg 90deg); border-radius: 50%; filter: drop-shadow(0 0 16px #ff77d8); animation: fireworks-burst 1.35s ease-out both; }
+    #goal-celebration.neon::before { content: ''; position: absolute; width: min(90vw, 860px); aspect-ratio: 1; border: 10px solid #6af6ff; border-radius: 50%; box-shadow: 0 0 26px #58cfff, inset 0 0 38px #d65dff; animation: neon-pulse 1.2s ease-out both; }
+    #goal-celebration span { position: relative; z-index: 1; display: grid; justify-items: center; padding: 14px 27px; border: 3px solid currentColor; border-radius: 13px; background: #081321d9; box-shadow: 0 0 38px currentColor; color: #82caff; text-shadow: 0 3px 0 #000; }
+    #goal-celebration b { font-size: clamp(42px, 10vw, 92px); font-weight: 950; font-style: italic; letter-spacing: .08em; }
+    #goal-celebration small { margin-top: 3px; color: #fff5a5; font-size: clamp(16px, 3vw, 25px); font-weight: 900; letter-spacing: .2em; }
+    #goal-celebration em { margin-top: 5px; color: #d9efff; font-size: 13px; font-style: normal; font-weight: 800; letter-spacing: .14em; }
+    #goal-celebration.orange span { color: #ffad52; }
+    #goal-celebration.fireworks span { color: #ffe47a; border-color: #ff79ca; box-shadow: 0 0 42px #ff64b8, 0 0 80px #ffcc55; animation: celebration-slam .5s ease-out both; }
+    #goal-celebration.neon span { color: #7cf7ff; border-color: #e387ff; background: #140c2be8; box-shadow: 0 0 18px #66eaff, 0 0 52px #c45cff, inset 0 0 18px #be62ff77; animation: celebration-slam .5s ease-out both; }
+    @keyframes galaxy-spin { 0% { opacity: 0; transform: rotate(-45deg) scale(.32); } 40% { opacity: 1; } 100% { opacity: .08; transform: rotate(120deg) scale(1.28); } }
+    @keyframes fireworks-burst { 0% { opacity: 0; transform: scale(.08) rotate(0); } 42% { opacity: 1; } 100% { opacity: 0; transform: scale(1.35) rotate(140deg); } }
+    @keyframes neon-pulse { 0% { opacity: 0; transform: scale(.2); } 45% { opacity: 1; transform: scale(1.04); } 100% { opacity: 0; transform: scale(1.35); } }
+    @keyframes celebration-slam { 0% { transform: scale(2.1) rotate(-8deg); opacity: 0; } 72% { transform: scale(.94) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+    #kickoff { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .16s ease; }
+    #kickoff.show { opacity: 1; }
+    #kickoff span { padding: 8px 25px; color: #f5fbff; font-size: clamp(46px, 11vw, 106px); font-weight: 950; font-style: italic; letter-spacing: .06em; text-shadow: 0 0 22px #43b7ff, 0 5px 0 #092440; }
     kbd { display: inline-block; padding: 1px 5px; border: 1px solid #8ca2bb; border-radius: 4px; background: #1a2b40; font: inherit; }
     #error { position: fixed; inset: 0; z-index: 5; display: none; place-items: center; padding: 24px; background: #081321; text-align: center; }
     #error.show { display: grid; }
     @media (max-width: 600px) { .controls { font-size: 12px; white-space: normal; width: calc(100vw - 24px); } }
   </style>
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js" } }
-  </script>
 </head>
 <body>
   <div id="game"></div>
@@ -62,9 +177,16 @@
       <button type="button" data-minutes="5">5 min</button>
     </div>
   </div>
-  <div class="controls"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows drive · <kbd>Space</kbd> boost · <kbd>J</kbd> jump · <kbd>R</kbd> reset</div>
-  <div id="boost">BOOST <span id="boost-value">100</span><div id="boost-meter"><div id="boost-fill"></div></div></div>
+  <div class="controls"><kbd>P1</kbd> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive · <kbd>Space</kbd> boost · <kbd>J</kbd> jump / flip · <kbd>E</kbd> Rumble &nbsp; | &nbsp; <kbd>P2</kbd> arrows drive · <kbd>.</kbd> boost · <kbd>/</kbd> jump</div>
+  <div id="boost">BLUE BOOST <span id="boost-value">100</span><div id="boost-meter"><div id="boost-fill"></div></div></div>
+  <div id="orange-boost" hidden>ORANGE BOOST <span id="orange-boost-value">100</span><div class="boost-meter"><div id="orange-boost-fill" class="boost-fill"></div></div></div>
+  <div id="powerup" hidden>RUMBLE POWER <span id="powerup-name">NEXT IN 8</span><small>Press E to use</small></div>
   <div id="speed"><span id="speed-value">0</span> KM/H</div>
+  <div id="wall-ride">WALL RIDE READY<div id="wall-meter"><div id="wall-fill"></div></div></div>
+  <div id="mode-indicator" hidden>MIRROR BOT MODE</div>
+  <div id="split-divider" hidden></div>
+  <div id="goal-celebration" aria-live="polite"><span><b>GOAL!</b><small>0 KPH</small><em></em></span></div>
+  <div id="kickoff" aria-live="polite"><span>3</span></div>
   <div id="home-screen">
     <main class="home-panel">
       <h2>ROCKET<br>SOCCER MATCH</h2>
@@ -75,29 +197,112 @@
         <button type="button" class="active" data-home-minutes="3">3 MIN</button>
         <button type="button" data-home-minutes="5">5 MIN</button>
       </div>
-      <div class="home-label">YOUR VEHICLE</div>
-      <div class="custom-options" aria-label="Vehicle type">
-        <button type="button" class="active" data-vehicle="racer">Racer</button>
-        <button type="button" data-vehicle="buggy">Off Road</button>
-        <button type="button" data-vehicle="truck">Truck</button>
+      <div class="home-label">GAME MODE</div>
+      <div class="custom-options" aria-label="Game mode">
+        <button type="button" class="active" data-game-mode="classic">Classic Bot</button>
+        <button type="button" data-game-mode="mirror">Mirror Bot</button>
+        <button type="button" data-game-mode="local">2 Player Local</button>
+        <button type="button" data-game-mode="rumble">Rumble</button>
+        <button type="button" data-game-mode="twovtwo">2v2 Bots</button>
+        <button type="button" data-game-mode="threevthree">3v3 Bots</button>
       </div>
+      <p id="mode-description">Classic Bot chases the ball and tries to score.</p>
+      <div class="home-label">YOUR USERNAME</div>
+      <input id="username-input" maxlength="12" value="PLAYER" aria-label="Your username">
+      <div id="rank-preview" class="rank-preview">ROOKIE · 0 RP</div>
+      <div class="home-label">PROFILE PASSWORD</div>
+      <input id="profile-password" type="password" maxlength="20" autocomplete="off" placeholder="Password for this browser" aria-label="Profile password">
+      <button id="profile-button" type="button">SAVE / LOAD PROFILE</button>
+      <div id="profile-status">Names are locked to their password on this browser.</div>
+      <div id="second-player-fields" hidden>
+        <div class="home-label">PLAYER 2 USERNAME</div>
+        <input id="opponent-input" maxlength="12" value="PLAYER 2" aria-label="Second player's username">
+        <div id="opponent-rank-preview" class="rank-preview orange">ROOKIE · 0 RP</div>
+      </div>
+      <div class="home-label">YOUR VEHICLE</div>
+      <button id="garage-button" type="button">ENTER GARAGE</button>
       <div class="home-label">BALL</div>
       <div class="custom-options" aria-label="Ball style">
         <button type="button" class="active" data-ball-style="classic">Classic</button>
         <button type="button" data-ball-style="gold">Gold</button>
         <button type="button" data-ball-style="neon">Neon</button>
       </div>
+      <div class="home-label">ARENA MAP</div>
+      <div class="custom-options" aria-label="Arena map">
+        <button type="button" class="active" data-map="neo">Neo Stadium</button>
+        <button type="button" data-map="sunset">Sunset Arena</button>
+        <button type="button" data-map="frost">Frost Dome</button>
+      </div>
+      <div class="home-label">GOAL CELEBRATION</div>
+      <div class="custom-options" aria-label="Goal celebration">
+        <button type="button" class="active" data-celebration="galaxy">Galaxy</button>
+        <button type="button" data-celebration="fireworks">Fireworks</button>
+        <button type="button" data-celebration="neon">Neon Burst</button>
+      </div>
+      <section class="leaderboard" aria-label="Local leaderboard">
+        <h3>LOCAL LEADERBOARD</h3>
+        <ol id="leaderboard-list"><li>Play a ranked match to appear here.</li></ol>
+      </section>
+      <div id="credits">CREDITS <span id="credit-value">0</span></div>
+      <section class="garage" aria-label="Car upgrades">
+        <h3>UPGRADE GARAGE</h3>
+        <button class="upgrade-button" type="button" data-upgrade="engine"><span>ENGINE<br><small>More top speed</small></span><strong>LEVEL 0 · 30</strong></button>
+        <button class="upgrade-button" type="button" data-upgrade="boost"><span>BOOST TANK<br><small>More boost capacity</small></span><strong>LEVEL 0 · 30</strong></button>
+        <button class="upgrade-button" type="button" data-upgrade="grip"><span>GRIP<br><small>Sharper steering</small></span><strong>LEVEL 0 · 30</strong></button>
+      </section>
+      <section class="loot-box" aria-label="Loot boxes">
+        <h3>LOOT BOXES</h3><span id="loot-count">1 BOX READY</span>
+        <button id="open-loot" type="button">OPEN LOOT BOX</button>
+        <div id="loot-result">Win matches to earn more boxes.</div>
+      </section>
+      <button id="shop-button" type="button">OPEN SHOP</button>
       <button id="play-button" type="button">PLAY MATCH</button>
-      <p><kbd>WASD</kbd> drive &nbsp; <kbd>Space</kbd> boost &nbsp; <kbd>J</kbd> jump</p>
+      <button id="settings-button" type="button">SETTINGS</button>
+      <p><kbd>WASD</kbd> drive &nbsp; <kbd>Space</kbd> boost &nbsp; <kbd>J</kbd> jump / flip</p>
     </main>
   </div>
+  <div id="shop-screen" hidden>
+    <section class="shop-panel" role="dialog" aria-modal="true" aria-label="Game shop">
+      <h2>SHOP</h2><span id="shop-credit">CREDITS 0</span>
+      <button class="shop-item" type="button" data-shop-item="box"><span>LOOT BOX<br><small>Random rewards and car unlocks</small></span><strong>100</strong></button>
+      <button class="shop-item" type="button" data-shop-item="upgrade"><span>UPGRADE CHIP<br><small>Random engine, boost, or grip level</small></span><strong>140</strong></button>
+      <button class="shop-item" type="button" data-shop-item="voucher"><span>CAR VOUCHER<br><small>Unlock a random locked car</small></span><strong>280</strong></button>
+      <div id="shop-result">Spend credits earned in matches.</div>
+      <button id="close-shop" type="button">BACK TO HOME</button>
+    </section>
+  </div>
+  <div id="loot-opening" hidden><section class="loot-opening-panel"><h2>LOOT BOX</h2><div class="loot-crate"></div><div id="loot-opening-result">OPENING...</div></section></div>
+  <div id="garage-screen" hidden>
+    <section class="garage-screen-panel" role="dialog" aria-modal="true" aria-label="Car garage">
+      <h2>CAR GARAGE</h2>
+      <p>Choose a car, check its stats, then equip it for your next match.</p>
+      <div id="garage-preview" aria-label="3D car preview"></div>
+      <section class="car-showroom" aria-label="Car selection">
+        <div class="car-showroom-top">
+          <button id="garage-car-prev" class="garage-switch" type="button" aria-label="Previous car">PREV</button>
+          <div><strong id="garage-car-name">Racer</strong><span id="garage-car-status">OWNED · EQUIPPED</span></div>
+          <button id="garage-car-next" class="garage-switch" type="button" aria-label="Next car">NEXT</button>
+        </div>
+        <div id="garage-car-stats" class="car-stats" aria-label="Car stats"></div>
+        <button id="garage-car-action" type="button">EQUIPPED</button>
+      </section>
+      <button id="close-garage" type="button">BACK TO HOME</button>
+    </section>
+  </div>
+  <div id="settings-modal" hidden>
+    <section class="settings-panel" role="dialog" aria-modal="true" aria-label="Game settings">
+      <h2>SETTINGS</h2>
+      <div class="setting-row"><span>GRAPHICS</span><div class="custom-options"><button type="button" data-graphics="high">High</button><button type="button" data-graphics="performance">Performance</button></div></div>
+      <div class="setting-row"><span>CAMERA SHAKE</span><div class="custom-options"><button type="button" data-shake="on">On</button><button type="button" data-shake="off">Off</button></div></div>
+      <div class="setting-row"><span>CLASSIC RUMBLE</span><select id="classic-rumble" aria-label="Classic Rumble power-up"><option value="off">Off</option><option value="random">Random</option><option value="HAYMAKER">Haymaker</option><option value="MAGNETIZER">Magnetizer</option><option value="PLUNGER">Plunger</option><option value="SPIKES">Spikes</option><option value="FREEZER">Freezer</option><option value="GRAPPLING HOOK">Grappling Hook</option><option value="POWER HITTER">Power Hitter</option><option value="TORNADO">Tornado</option><option value="THE BOOT">The Boot</option><option value="SWAPPER">Swapper</option><option value="DISRUPTOR">Disruptor</option></select></div>
+      <div class="setting-row"><span>MIRROR RUMBLE</span><select id="mirror-rumble" aria-label="Mirror Rumble power-up"><option value="off">Off</option><option value="random">Random</option><option value="HAYMAKER">Haymaker</option><option value="MAGNETIZER">Magnetizer</option><option value="PLUNGER">Plunger</option><option value="SPIKES">Spikes</option><option value="FREEZER">Freezer</option><option value="GRAPPLING HOOK">Grappling Hook</option><option value="POWER HITTER">Power Hitter</option><option value="TORNADO">Tornado</option><option value="THE BOOT">The Boot</option><option value="SWAPPER">Swapper</option><option value="DISRUPTOR">Disruptor</option></select></div>
+      <button id="close-settings" type="button">DONE</button>
+    </section>
+  </div>
   <button id="home-button" type="button" hidden>RETURN HOME</button>
-  <div id="error"><div><h2>Couldn’t start the 3D game</h2><p>Open this game through GitHub Pages while connected to the internet so the 3D library can load.</p></div></div>
-  <script type="module">
-    import * as THREE from 'three';
-    import { EffectComposer } from 'https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/postprocessing/EffectComposer.js';
-    import { RenderPass } from 'https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/postprocessing/RenderPass.js';
-    import { UnrealBloomPass } from 'https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/postprocessing/UnrealBloomPass.js';
+  <div id="error"><div><h2>Couldn’t start the 3D game</h2><p>Your browser could not start the saved 3D game files.</p></div></div>
+  <script src="./vendor/three.min.js"></script>
+  <script>
 
     const mount = document.querySelector('#game');
     const scoreBlue = document.querySelector('#blue');
@@ -107,18 +312,74 @@
     const timerButtons = [...document.querySelectorAll('[data-minutes]')];
     const boostValue = document.querySelector('#boost-value');
     const boostFill = document.querySelector('#boost-fill');
+    const orangeBoostBox = document.querySelector('#orange-boost');
+    const orangeBoostValue = document.querySelector('#orange-boost-value');
+    const orangeBoostFill = document.querySelector('#orange-boost-fill');
+    const powerupBox = document.querySelector('#powerup');
+    const powerupName = document.querySelector('#powerup-name');
     const speedValue = document.querySelector('#speed-value');
+    const wallRide = document.querySelector('#wall-ride');
+    const wallFill = document.querySelector('#wall-fill');
+    const modeIndicator = document.querySelector('#mode-indicator');
+    const splitDivider = document.querySelector('#split-divider');
     const homeScreen = document.querySelector('#home-screen');
     const homeTimeButtons = [...document.querySelectorAll('[data-home-minutes]')];
+    const gameModeButtons = [...document.querySelectorAll('[data-game-mode]')];
+    const modeDescription = document.querySelector('#mode-description');
     const vehicleButtons = [...document.querySelectorAll('[data-vehicle]')];
+    const garageButton = document.querySelector('#garage-button');
+    const garageScreen = document.querySelector('#garage-screen');
+    const closeGarage = document.querySelector('#close-garage');
+    const garagePreviewHost = document.querySelector('#garage-preview');
+    const garageCarName = document.querySelector('#garage-car-name');
+    const garageCarStatus = document.querySelector('#garage-car-status');
+    const garageCarStats = document.querySelector('#garage-car-stats');
+    const garageCarAction = document.querySelector('#garage-car-action');
+    const garageCarPrev = document.querySelector('#garage-car-prev');
+    const garageCarNext = document.querySelector('#garage-car-next');
     const ballStyleButtons = [...document.querySelectorAll('[data-ball-style]')];
+    const mapButtons = [...document.querySelectorAll('[data-map]')];
+    const celebrationButtons = [...document.querySelectorAll('[data-celebration]')];
     const playButton = document.querySelector('#play-button');
+    const settingsButton = document.querySelector('#settings-button');
+    const settingsModal = document.querySelector('#settings-modal');
+    const closeSettings = document.querySelector('#close-settings');
+    const graphicsButtons = [...document.querySelectorAll('[data-graphics]')];
+    const shakeButtons = [...document.querySelectorAll('[data-shake]')];
+    const classicRumbleSelect = document.querySelector('#classic-rumble');
+    const mirrorRumbleSelect = document.querySelector('#mirror-rumble');
     const homeButton = document.querySelector('#home-button');
-    const W = 56, D = 30, goalHalf = 4.5, ballR = 1.28;
+    const goalCelebration = document.querySelector('#goal-celebration');
+    const kickoff = document.querySelector('#kickoff');
+    const usernameInput = document.querySelector('#username-input');
+    const profilePassword = document.querySelector('#profile-password');
+    const profileButton = document.querySelector('#profile-button');
+    const profileStatus = document.querySelector('#profile-status');
+    const opponentInput = document.querySelector('#opponent-input');
+    const secondPlayerFields = document.querySelector('#second-player-fields');
+    const rankPreview = document.querySelector('#rank-preview');
+    const opponentRankPreview = document.querySelector('#opponent-rank-preview');
+    const leaderboardList = document.querySelector('#leaderboard-list');
+    const creditValue = document.querySelector('#credit-value');
+    const upgradeButtons = [...document.querySelectorAll('[data-upgrade]')];
+    const lootCount = document.querySelector('#loot-count');
+    const openLootButton = document.querySelector('#open-loot');
+    const lootResult = document.querySelector('#loot-result');
+    const shopButton = document.querySelector('#shop-button');
+    const shopScreen = document.querySelector('#shop-screen');
+    const closeShop = document.querySelector('#close-shop');
+    const shopCredit = document.querySelector('#shop-credit');
+    const shopResult = document.querySelector('#shop-result');
+    const shopItems = [...document.querySelectorAll('[data-shop-item]')];
+    const lootOpening = document.querySelector('#loot-opening');
+    const lootOpeningResult = document.querySelector('#loot-opening-result');
+    // A little extra room gives 3v3 kickoffs space without cars piling into the ball.
+    const W = 90, D = 52, goalHalf = 5.5, ballR = 1.5, arenaRampRadius = 3.25;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#587d9d');
     scene.fog = new THREE.Fog('#587d9d', 62, 130);
     const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 180);
+    const opponentCamera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 180);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(innerWidth, innerHeight);
@@ -128,10 +389,30 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     mount.appendChild(renderer.domElement);
-    const composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .48, .42, .72);
-    composer.addPass(bloom);
+    const settingsStorageKey = 'rocket-soccer-settings-v1';
+    let gameSettings = { graphics: 'high', cameraShake: true, classicRumble: 'off', mirrorRumble: 'off' };
+    try {
+      const savedSettings = JSON.parse(localStorage.getItem(settingsStorageKey) || '{}');
+      if (savedSettings.graphics === 'performance') gameSettings.graphics = 'performance';
+      if (typeof savedSettings.cameraShake === 'boolean') gameSettings.cameraShake = savedSettings.cameraShake;
+      if (typeof savedSettings.classicRumble === 'string') gameSettings.classicRumble = savedSettings.classicRumble;
+      if (typeof savedSettings.mirrorRumble === 'string') gameSettings.mirrorRumble = savedSettings.mirrorRumble;
+    } catch { /* Default settings are used if browser storage is unavailable. */ }
+    function updateSettingsButtons() {
+      graphicsButtons.forEach(button => button.classList.toggle('active', button.dataset.graphics === gameSettings.graphics));
+      shakeButtons.forEach(button => button.classList.toggle('active', (button.dataset.shake === 'on') === gameSettings.cameraShake));
+      classicRumbleSelect.value = gameSettings.classicRumble;
+      mirrorRumbleSelect.value = gameSettings.mirrorRumble;
+    }
+    function applySettings() {
+      const high = gameSettings.graphics === 'high';
+      renderer.setPixelRatio(high ? Math.min(devicePixelRatio, 2) : 1);
+      renderer.shadowMap.enabled = high;
+      renderer.setSize(innerWidth, innerHeight);
+      updateSettingsButtons();
+      try { localStorage.setItem(settingsStorageKey, JSON.stringify(gameSettings)); } catch { /* Settings work for this session. */ }
+    }
+    applySettings();
 
     scene.add(new THREE.HemisphereLight(0xe7f6ff, 0x326144, 2.1));
     const sun = new THREE.DirectionalLight(0xfff3d5, 3.1);
@@ -143,25 +424,37 @@
     scene.add(sun);
     const sky = new THREE.Mesh(new THREE.SphereGeometry(145, 32, 16), new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false,
+      uniforms: { horizon: { value: new THREE.Color('#427aa8') }, zenith: { value: new THREE.Color('#050d21') } },
       vertexShader: 'varying vec3 vWorld; void main() { vWorld = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'varying vec3 vWorld; void main() { float h = clamp(vWorld.y / 92.0, 0.0, 1.0); vec3 horizon = vec3(0.26, 0.48, 0.66); vec3 zenith = vec3(0.018, 0.052, 0.13); gl_FragColor = vec4(mix(horizon, zenith, pow(h, .55)), 1.0); }'
+      fragmentShader: 'uniform vec3 horizon; uniform vec3 zenith; varying vec3 vWorld; void main() { float h = clamp(vWorld.y / 92.0, 0.0, 1.0); gl_FragColor = vec4(mix(horizon, zenith, pow(h, .55)), 1.0); }'
     }));
     scene.add(sky);
 
     const mat = (color, roughness = 0.72, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-    function makeGrassTexture() {
+    function makeFieldTexture(kind) {
       const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
-      const context = canvas.getContext('2d'); context.fillStyle = '#276f42'; context.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 3600; i++) {
+      const context = canvas.getContext('2d');
+      const base = kind === 'sunset' ? '#8b5a31' : kind === 'frost' ? '#315f76' : '#276f42';
+      context.fillStyle = base; context.fillRect(0, 0, 256, 256);
+      const detailCount = kind === 'sunset' ? 1800 : kind === 'frost' ? 520 : 3600;
+      for (let i = 0; i < detailCount; i++) {
         const x = (i * 73) % 256, y = (i * 151) % 256;
-        context.fillStyle = i % 3 ? 'rgba(140, 218, 119, .14)' : 'rgba(9, 48, 22, .16)';
-        context.fillRect(x, y, 1, 2 + i % 3);
+        context.fillStyle = kind === 'sunset' ? (i % 3 ? 'rgba(255, 205, 132, .16)' : 'rgba(66, 30, 18, .17)') : kind === 'frost' ? (i % 3 ? 'rgba(205, 250, 255, .22)' : 'rgba(16, 62, 100, .2)') : (i % 3 ? 'rgba(140, 218, 119, .14)' : 'rgba(9, 48, 22, .16)');
+        context.fillRect(x, y, kind === 'frost' ? 2 + i % 4 : 1, kind === 'sunset' ? 1 + i % 2 : 2 + i % 3);
       }
-      const texture = new THREE.CanvasTexture(canvas); texture.wrapS = texture.wrapT = THREE.RepeatWrapping; texture.repeat.set(17, 9); texture.colorSpace = THREE.SRGBColorSpace;
+      if (kind === 'sunset') {
+        context.strokeStyle = 'rgba(255, 221, 159, .32)'; context.lineWidth = 3;
+        for (let y = 10; y < 256; y += 22) { context.beginPath(); for (let x = 0; x <= 256; x += 12) { const ridge = y + Math.sin(x * .1 + y) * 4; x ? context.lineTo(x, ridge) : context.moveTo(x, ridge); } context.stroke(); }
+      }
+      if (kind === 'frost') {
+        context.strokeStyle = 'rgba(225, 255, 255, .52)'; context.lineWidth = 2;
+        for (let i = 0; i < 24; i++) { const x = (i * 47) % 256, y = (i * 83) % 256; context.beginPath(); context.moveTo(x, y); context.lineTo(x + 25, y + 9); context.lineTo(x + 43, y - 12); context.lineTo(x + 61, y + 2); context.stroke(); }
+      }
+      const texture = new THREE.CanvasTexture(canvas); texture.wrapS = texture.wrapT = THREE.RepeatWrapping; texture.repeat.set(kind === 'neo' ? 17 : kind === 'sunset' ? 5 : 4, kind === 'neo' ? 9 : kind === 'sunset' ? 3 : 3); texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = renderer.capabilities.getMaxAnisotropy(); return texture;
     }
-    const grassTexture = makeGrassTexture();
-    const grassMat = color => new THREE.MeshStandardMaterial({ color, map: grassTexture, roughness: .93, metalness: 0 });
+    const fieldTextures = { neo: makeFieldTexture('neo'), sunset: makeFieldTexture('sunset'), frost: makeFieldTexture('frost') };
+    const grassMat = (color, texture = fieldTextures.neo) => new THREE.MeshStandardMaterial({ color, map: texture, roughness: .93, metalness: 0 });
     const turf = grassMat('#277d4a');
     const lineMat = mat('#e7fff0', 0.55);
     const darkMat = mat('#192536', 0.56, 0.2);
@@ -170,14 +463,51 @@
     const field = new THREE.Mesh(new THREE.PlaneGeometry(W, D), turf);
     field.rotation.x = -Math.PI / 2; field.receiveShadow = true; scene.add(field);
     // Alternating turf stripes give the pitch depth and make speed easier to read.
+    const fieldStripes = [];
     for (let i = 0; i < 8; i++) {
       const stripe = new THREE.Mesh(new THREE.PlaneGeometry(W / 8, D), grassMat(i % 2 ? '#328e55' : '#287f4a'));
-      stripe.rotation.x = -Math.PI / 2; stripe.position.set(-W / 2 + W / 16 + i * W / 8, .006, 0); stripe.receiveShadow = true; scene.add(stripe);
+      stripe.rotation.x = -Math.PI / 2; stripe.position.set(-W / 2 + W / 16 + i * W / 8, .006, 0); stripe.receiveShadow = true; fieldStripes.push(stripe); scene.add(stripe);
     }
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), mat('#132536'));
     ground.rotation.x = -Math.PI / 2; ground.position.y = -0.13; ground.receiveShadow = true; scene.add(ground);
     const apron = new THREE.Mesh(new THREE.PlaneGeometry(W + 16, D + 16), mat('#1c3649'));
     apron.rotation.x = -Math.PI / 2; apron.position.y = -.11; apron.receiveShadow = true; scene.add(apron);
+    const mapProps = { neo: new THREE.Group(), sunset: new THREE.Group(), frost: new THREE.Group() };
+    Object.values(mapProps).forEach(group => scene.add(group));
+    for (const [x, z] of [[-W/2 - 5, -D/2 - 4], [W/2 + 5, D/2 + 4]]) {
+      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(.35, .65, 5.6, 8), new THREE.MeshStandardMaterial({ color: '#4d74ff', emissive: '#183bba', emissiveIntensity: 1.6 }));
+      pylon.position.set(x, 2.8, z); mapProps.neo.add(pylon);
+    }
+    for (const [x, z] of [[-W/2 - 5, -D/2 - 4], [W/2 + 5, -D/2 - 4], [-W/2 - 5, D/2 + 4], [W/2 + 5, D/2 + 4]]) {
+      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.45, 0), mat('#7a3928', .9)); rock.scale.set(1.5, .9, 1); rock.position.set(x, .95, z); rock.rotation.set(.3, x * .1, .2); mapProps.sunset.add(rock);
+      const cactus = new THREE.Mesh(new THREE.CylinderGeometry(.2, .28, 2.8, 8), mat('#55712d', .85)); cactus.position.set(x + (x < 0 ? 1.5 : -1.5), 1.4, z); mapProps.sunset.add(cactus);
+    }
+    for (const [x, z] of [[-W/2 - 4, -D/2 - 4], [W/2 + 4, -D/2 - 4], [-W/2 - 4, D/2 + 4], [W/2 + 4, D/2 + 4]]) {
+      const crystal = new THREE.Mesh(new THREE.ConeGeometry(.8, 3.4, 6), new THREE.MeshStandardMaterial({ color: '#b9f5ff', emissive: '#4bbce8', emissiveIntensity: 1.1, transparent: true, opacity: .85 }));
+      crystal.position.set(x, 1.7, z); crystal.rotation.y = x * .18; mapProps.frost.add(crystal);
+    }
+    const curvedWallMaterials = [];
+    const mapStyles = {
+      neo: { horizon: '#427aa8', zenith: '#050d21', fog: '#587d9d', turf: '#277d4a', stripeA: '#328e55', stripeB: '#287f4a', ramp: '#2e7956', ground: '#132536', apron: '#1c3649', line: '#e7fff0', sun: '#fff3d5', roughness: .93, metalness: 0 },
+      sunset: { horizon: '#dc744c', zenith: '#27102e', fog: '#b85f54', turf: '#c18448', stripeA: '#c18448', stripeB: '#c18448', ramp: '#9c6036', ground: '#3a1d31', apron: '#53293c', line: '#fff0bf', sun: '#ffd18a', roughness: .98, metalness: 0 },
+      frost: { horizon: '#9adfff', zenith: '#102b5b', fog: '#6ea7d0', turf: '#8eddf2', stripeA: '#8eddf2', stripeB: '#8eddf2', ramp: '#5fa8c3', ground: '#10233b', apron: '#1d4263', line: '#d7f7ff', sun: '#dff7ff', roughness: .18, metalness: .32 }
+    };
+    const mapStorageKey = 'rocket-soccer-map-v1';
+    let selectedMap = 'neo';
+    try { if (mapStyles[localStorage.getItem(mapStorageKey)]) selectedMap = localStorage.getItem(mapStorageKey); } catch { /* Neo Stadium remains selected. */ }
+    function applyMap(mapName) {
+      const style = mapStyles[mapName] || mapStyles.neo; selectedMap = mapStyles[mapName] ? mapName : 'neo';
+      scene.background.set(style.fog); scene.fog.color.set(style.fog);
+      sky.material.uniforms.horizon.value.set(style.horizon); sky.material.uniforms.zenith.value.set(style.zenith);
+      turf.color.set(style.turf); turf.map = fieldTextures[selectedMap]; turf.roughness = style.roughness; turf.metalness = style.metalness; turf.needsUpdate = true;
+      fieldStripes.forEach((stripe, index) => { stripe.visible = selectedMap === 'neo'; stripe.material.color.set(index % 2 ? style.stripeA : style.stripeB); stripe.material.map = fieldTextures[selectedMap]; stripe.material.needsUpdate = true; });
+      ground.material.color.set(style.ground); apron.material.color.set(style.apron); lineMat.color.set(style.line); sun.color.set(style.sun);
+      curvedWallMaterials.forEach(material => { material.color.set(style.ramp); material.roughness = style.roughness; material.metalness = style.metalness; });
+      Object.entries(mapProps).forEach(([name, group]) => group.visible = name === selectedMap);
+      mapButtons.forEach(button => button.classList.toggle('active', button.dataset.map === selectedMap));
+      try { localStorage.setItem(mapStorageKey, selectedMap); } catch { /* Map stays selected for this open game. */ }
+    }
+    applyMap(selectedMap);
 
     function line(x1, z1, x2, z2, material = lineMat, width = 0.075, y = 0.035) {
       const points = [new THREE.Vector3(x1, y, z1), new THREE.Vector3(x2, y, z2)];
@@ -225,11 +555,36 @@
       scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), cornerLineMat));
     }
     const glassMat = new THREE.MeshPhysicalMaterial({ color: '#b9ecff', transparent: true, opacity: .24, roughness: .08, metalness: .15 });
+    // The lower arena wall is a smooth quarter-pipe, like Rocket League's floor-to-wall transition.
+    function addCurvedSideWall(side) {
+      const segments = 24, vertices = [], indices = [];
+      for (let step = 0; step <= segments; step++) {
+        const angle = step / segments * Math.PI / 2;
+        const z = side * (D / 2 - arenaRampRadius + arenaRampRadius * Math.sin(angle));
+        const y = arenaRampRadius * (1 - Math.cos(angle));
+        vertices.push(-W / 2, y, z, W / 2, y, z);
+      }
+      for (let step = 0; step < segments; step++) {
+        const a = step * 2, b = a + 1, c = a + 2, d = a + 3;
+        indices.push(a, c, b, b, c, d);
+      }
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3)); geometry.setIndex(indices); geometry.computeVertexNormals();
+      const material = new THREE.MeshStandardMaterial({ color: side > 0 ? '#31765c' : '#286f54', roughness: .68, metalness: .08, side: THREE.DoubleSide });
+      curvedWallMaterials.push(material);
+      const ramp = new THREE.Mesh(geometry, material); ramp.receiveShadow = true; scene.add(ramp);
+      const topRail = new THREE.Mesh(new THREE.BoxGeometry(W + .2, .12, .18), side > 0 ? orangeMat : blueMat);
+      topRail.position.set(0, arenaRampRadius + .04, side * (D / 2)); scene.add(topRail);
+    }
+    addCurvedSideWall(-1); addCurvedSideWall(1); applyMap(selectedMap);
     for (const z of [-1, 1]) {
       const glass = new THREE.Mesh(new THREE.BoxGeometry(W + 7, 4.8, .08), glassMat);
       glass.position.set(0, 3.6, z * (D / 2 + .3)); scene.add(glass);
     }
     const seatMats = ['#1b4e82', '#2f79b8', '#f1a52e', '#e8efff'].map(color => mat(color, .7));
+    const fanMats = ['#4f9dff', '#f7a737', '#e85080', '#8fd450', '#d9edff'].map(color => mat(color, .7));
+    const skinMats = ['#f5c39d', '#c77b52', '#8e553b', '#f1d1b3'].map(color => mat(color, .82));
+    const fans = [];
     function addGrandstand(side) {
       const base = new THREE.Mesh(new THREE.BoxGeometry(W + 14, 1.3, 7.4), mat('#15293d'));
       base.position.set(0, .52, side * (D / 2 + 5.2)); base.castShadow = true; base.receiveShadow = true; scene.add(base);
@@ -238,6 +593,13 @@
           const seat = new THREE.Mesh(new THREE.BoxGeometry(1.25, .32, .62), seatMats[(column * 3 + row * 5 + (side > 0 ? 1 : 0)) % seatMats.length]);
           seat.position.set(-W / 2 - 3.2 + column * 1.9, 1.2 + row * .58, side * (D / 2 + 2.4 + row * .72));
           seat.castShadow = true; scene.add(seat);
+          if ((column + row) % 2 === 0) {
+            const fan = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.SphereGeometry(.22, 10, 8), fanMats[(column + row * 2) % fanMats.length]); body.scale.set(1, 1.35, .7); body.position.y = .22; fan.add(body);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 8), skinMats[(column * 2 + row) % skinMats.length]); head.position.y = .55; fan.add(head);
+            fan.position.set(seat.position.x, seat.position.y + .18, seat.position.z + side * .16);
+            scene.add(fan); fans.push({ fan, baseY: fan.position.y, phase: column * .41 + row * .83 });
+          }
         }
       }
       const banner = new THREE.Mesh(new THREE.BoxGeometry(W + 6, .75, .14), side < 0 ? blueMat : orangeMat);
@@ -270,89 +632,682 @@
       group.position.set(x, 0, z); scene.add(group);
       boostPads.push({ x, z, amount, respawn, cooldown: 0, group, light });
     }
-    for (const [x, z] of [[-15, -9], [-15, 9], [-6, -7], [-6, 7], [6, -7], [6, 7], [15, -9], [15, 9]]) addBoostPad(x, z, 32, 3.5);
-    addBoostPad(0, -11, 100, 6); addBoostPad(0, 11, 100, 6);
+    for (const [x, z] of [[-25, -13], [-25, 13], [-13, -10], [-13, 10], [13, -10], [13, 10], [25, -13], [25, 13]]) addBoostPad(x, z, 32, 3.5);
+    addBoostPad(0, -15, 100, 6); addBoostPad(0, 15, 100, 6);
 
     function makeCar(bodyMaterial, hoodColor) {
       const car = new THREE.Group();
-      const chassis = new THREE.Mesh(new THREE.BoxGeometry(3.2, .82, 4.7), bodyMaterial);
-      chassis.position.y = .92; chassis.castShadow = true; chassis.receiveShadow = true; car.add(chassis);
-      const hood = new THREE.Mesh(new THREE.BoxGeometry(2.7, .22, 1.35), mat(hoodColor, .3, .18)); hood.position.set(0, 1.38, 1.15); hood.castShadow = true; car.add(hood);
-      const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.25, .82, 1.85), mat('#143c78', .26, .2)); cabin.position.set(0, 1.65, -.45); cabin.castShadow = true; car.add(cabin);
-      const glass = new THREE.Mesh(new THREE.BoxGeometry(2.04, .56, .12), mat('#9ce7ff', .2, .15)); glass.position.set(0, 1.68, .48); car.add(glass);
-      const bumper = new THREE.Mesh(new THREE.BoxGeometry(2.9, .32, .22), darkMat); bumper.position.set(0, .77, 2.4); bumper.castShadow = true; car.add(bumper);
-      const variants = { racer: new THREE.Group(), buggy: new THREE.Group(), truck: new THREE.Group() };
+      const baseShell = new THREE.Group(); car.add(baseShell);
+      const chassis = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), bodyMaterial);
+      chassis.scale.set(1.72, .48, 2.48);
+      chassis.position.y = .88; chassis.castShadow = true; chassis.receiveShadow = true; baseShell.add(chassis);
+      const hoodMaterial = new THREE.MeshPhysicalMaterial({ color: hoodColor, roughness: .18, metalness: .5, clearcoat: .8, clearcoatRoughness: .15 });
+      const hood = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), hoodMaterial); hood.scale.set(1.46, .2, 1.08); hood.position.set(0, 1.3, 1.18); hood.castShadow = true; baseShell.add(hood);
+      const cabin = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), new THREE.MeshPhysicalMaterial({ color: '#12314f', roughness: .08, metalness: .15, clearcoat: 1 })); cabin.scale.set(1.18, .64, 1.12); cabin.position.set(0, 1.58, -.38); cabin.castShadow = true; baseShell.add(cabin);
+      const glass = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshPhysicalMaterial({ color: '#a9eaff', roughness: .04, metalness: .08, transparent: true, opacity: .78, clearcoat: 1 })); glass.scale.set(1.07, .43, .68); glass.position.set(0, 1.73, .22); baseShell.add(glass);
+      const bumper = new THREE.Mesh(new THREE.CapsuleGeometry(.16, 2.72, 8, 18), darkMat); bumper.rotation.z = Math.PI / 2; bumper.position.set(0, .72, 2.42); bumper.castShadow = true; baseShell.add(bumper);
+      const grille = new THREE.Mesh(new THREE.BoxGeometry(1.42, .3, .08), new THREE.MeshStandardMaterial({ color: '#0a111a', roughness: .38, metalness: .75 })); grille.position.set(0, .88, 2.48); baseShell.add(grille);
+      for (const x of [-1.38, 1.38]) { const skirt = new THREE.Mesh(new THREE.BoxGeometry(.11, .18, 3.0), bodyMaterial); skirt.position.set(x, .6, 0); skirt.castShadow = true; baseShell.add(skirt); }
+      const variants = { racer: new THREE.Group(), buggy: new THREE.Group(), truck: new THREE.Group(), street: new THREE.Group(), rally: new THREE.Group(), van: new THREE.Group(), formula: new THREE.Group(), suv: new THREE.Group(), hotrod: new THREE.Group() };
       Object.values(variants).forEach(group => car.add(group));
-      const spoilerBar = new THREE.Mesh(new THREE.BoxGeometry(2.85, .2, .28), bodyMaterial); spoilerBar.position.set(0, 2.12, -2.18); spoilerBar.castShadow = true; variants.racer.add(spoilerBar);
-      for (const x of [-.95, .95]) { const support = new THREE.Mesh(new THREE.BoxGeometry(.16, .52, .16), bodyMaterial); support.position.set(x, 1.84, -2.05); support.castShadow = true; variants.racer.add(support); }
+      const spoilerBar = new THREE.Mesh(new THREE.CapsuleGeometry(.11, 2.56, 5, 14), bodyMaterial); spoilerBar.rotation.z = Math.PI / 2; spoilerBar.position.set(0, 2.12, -2.18); spoilerBar.castShadow = true; variants.racer.add(spoilerBar);
+      for (const x of [-.95, .95]) { const support = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .52, 10), bodyMaterial); support.position.set(x, 1.84, -2.05); support.castShadow = true; variants.racer.add(support); }
       const cageMat = mat('#192736', .35, .48);
-      const cageRoof = new THREE.Mesh(new THREE.BoxGeometry(2.65, .14, 2.05), cageMat); cageRoof.position.set(0, 2.46, -.34); cageRoof.castShadow = true; variants.buggy.add(cageRoof);
-      for (const x of [-1.12, 1.12]) for (const z of [-1.12, .65]) { const bar = new THREE.Mesh(new THREE.BoxGeometry(.14, 1.15, .14), cageMat); bar.position.set(x, 1.9, z); bar.castShadow = true; variants.buggy.add(bar); }
-      const truckCab = new THREE.Mesh(new THREE.BoxGeometry(2.62, 1.38, 2.05), bodyMaterial); truckCab.position.set(0, 2.06, -.35); truckCab.castShadow = true; variants.truck.add(truckCab);
-      const truckWindshield = new THREE.Mesh(new THREE.BoxGeometry(2.28, .72, .12), mat('#b8f1ff', .16, .15)); truckWindshield.position.set(0, 2.16, .7); variants.truck.add(truckWindshield);
-      const truckRoof = new THREE.Mesh(new THREE.BoxGeometry(2.85, .15, 2.3), darkMat); truckRoof.position.set(0, 2.8, -.35); truckRoof.castShadow = true; variants.truck.add(truckRoof);
-      variants.buggy.visible = false; variants.truck.visible = false;
-      const tireMat = mat('#111820', .9);
-      const tireGeo = new THREE.CylinderGeometry(.49, .49, .38, 16); tireGeo.rotateZ(Math.PI / 2);
-      for (const x of [-1.62, 1.62]) for (const z of [-1.45, 1.45]) { const tire = new THREE.Mesh(tireGeo, tireMat); tire.position.set(x, .55, z); tire.castShadow = true; car.add(tire); }
+      const cageRoof = new THREE.Mesh(new THREE.CapsuleGeometry(.1, 2.35, 5, 14), cageMat); cageRoof.rotation.z = Math.PI / 2; cageRoof.position.set(0, 2.46, -.34); cageRoof.castShadow = true; variants.buggy.add(cageRoof);
+      for (const x of [-1.12, 1.12]) for (const z of [-1.12, .65]) { const bar = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, 1.15, 10), cageMat); bar.position.set(x, 1.9, z); bar.castShadow = true; variants.buggy.add(bar); }
+      const spare = new THREE.Mesh(new THREE.TorusGeometry(.58, .16, 8, 16), new THREE.MeshStandardMaterial({ color: '#080c12', roughness: .78, metalness: .08 })); spare.rotation.x = Math.PI / 2; spare.position.set(0, 1.4, -2.28); variants.buggy.add(spare);
+      const truckCab = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), bodyMaterial); truckCab.scale.set(1.38, .91, 1.2); truckCab.position.set(0, 2.06, -.35); truckCab.castShadow = true; variants.truck.add(truckCab);
+      const truckWindshield = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), mat('#b8f1ff', .16, .15)); truckWindshield.scale.set(1.17, .58, .55); truckWindshield.position.set(0, 2.18, .45); variants.truck.add(truckWindshield);
+      const truckRoof = new THREE.Mesh(new THREE.CapsuleGeometry(.1, 2.55, 5, 14), darkMat); truckRoof.rotation.z = Math.PI / 2; truckRoof.position.set(0, 2.88, -.35); truckRoof.castShadow = true; variants.truck.add(truckRoof);
+      const truckBed = new THREE.Mesh(new THREE.BoxGeometry(2.75, .55, 1.45), darkMat); truckBed.position.set(0, 1.42, -1.68); truckBed.castShadow = true; variants.truck.add(truckBed);
+      const truckGuard = new THREE.Mesh(new THREE.TorusGeometry(.78, .09, 6, 16), new THREE.MeshStandardMaterial({ color: '#c7d5e2', metalness: .85, roughness: .25 })); truckGuard.scale.set(1.65, .7, 1); truckGuard.rotation.x = Math.PI / 2; truckGuard.position.set(0, .95, 2.5); variants.truck.add(truckGuard);
+      const streetBody = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), bodyMaterial); streetBody.scale.set(1.72, .38, 2.76); streetBody.position.y = .98; streetBody.castShadow = true; variants.street.add(streetBody);
+      const streetCabin = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 16), mat('#102b4f', .18, .28)); streetCabin.scale.set(1.16, .45, .92); streetCabin.position.set(0, 1.45, -.22); streetCabin.castShadow = true; variants.street.add(streetCabin);
+      const streetWing = new THREE.Mesh(new THREE.BoxGeometry(2.75, .12, .46), darkMat); streetWing.position.set(0, 1.68, -2.5); streetWing.castShadow = true; variants.street.add(streetWing);
+      const streetDiffuser = new THREE.Mesh(new THREE.BoxGeometry(2.85, .2, .46), darkMat); streetDiffuser.position.set(0, .57, -2.5); streetDiffuser.castShadow = true; variants.street.add(streetDiffuser);
+      for (const x of [-1.48, 1.48]) { const mirror = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 8), darkMat); mirror.scale.set(1.5, .55, .8); mirror.position.set(x, 1.48, .28); variants.street.add(mirror); }
+      const rallyRoof = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), bodyMaterial); rallyRoof.scale.set(1.32, .55, 1.12); rallyRoof.position.set(0, 1.72, -.3); rallyRoof.castShadow = true; variants.rally.add(rallyRoof);
+      const rallyRack = new THREE.Mesh(new THREE.TorusGeometry(.82, .07, 6, 16), darkMat); rallyRack.scale.set(1.35, 1, .76); rallyRack.rotation.x = Math.PI / 2; rallyRack.position.set(0, 2.32, -.2); variants.rally.add(rallyRack);
+      const rallyLampMat = new THREE.MeshStandardMaterial({ color: '#fff6b5', emissive: '#ffd85a', emissiveIntensity: 1.7 });
+      for (const x of [-.55, .55]) { const rallyLamp = new THREE.Mesh(new THREE.SphereGeometry(.18, 12, 10), rallyLampMat); rallyLamp.position.set(x, 1.52, 2.35); variants.rally.add(rallyLamp); }
+      for (const x of [-1.52, 1.52]) { const fender = new THREE.Mesh(new THREE.TorusGeometry(.57, .1, 6, 16, Math.PI), bodyMaterial); fender.rotation.y = Math.PI / 2; fender.position.set(x, .78, 1.44); variants.rally.add(fender); }
+      const vanBody = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), bodyMaterial); vanBody.scale.set(1.46, 1.14, 1.92); vanBody.position.set(0, 1.68, -.3); vanBody.castShadow = true; variants.van.add(vanBody);
+      const vanWindow = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), mat('#b8f1ff', .12, .18)); vanWindow.scale.set(1.18, .5, .6); vanWindow.position.set(0, 2.05, .98); variants.van.add(vanWindow);
+      const vanRoof = new THREE.Mesh(new THREE.BoxGeometry(2.48, .14, 1.95), darkMat); vanRoof.position.set(0, 2.75, -.28); vanRoof.castShadow = true; variants.van.add(vanRoof);
+      const vanPanel = new THREE.Mesh(new THREE.BoxGeometry(.07, .72, 1.55), hoodMaterial); vanPanel.position.set(1.48, 1.65, -.75); variants.van.add(vanPanel);
+      const vanMirror = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 8), darkMat); vanMirror.scale.set(1.4, .55, .8); vanMirror.position.set(-1.55, 1.88, .62); variants.van.add(vanMirror);
+      const formulaTub = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), bodyMaterial); formulaTub.scale.set(.62, .34, 3.05); formulaTub.position.set(0, .78, -.3); formulaTub.castShadow = true; variants.formula.add(formulaTub);
+      const formulaNose = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), bodyMaterial); formulaNose.scale.set(.34, .2, 3.35); formulaNose.position.set(0, .6, 2.25); formulaNose.castShadow = true; variants.formula.add(formulaNose);
+      const formulaAccent = new THREE.Mesh(new THREE.BoxGeometry(.24, .07, 4.8), hoodMaterial); formulaAccent.position.set(0, .91, .32); formulaAccent.castShadow = true; variants.formula.add(formulaAccent);
+      const formulaWing = new THREE.Mesh(new THREE.BoxGeometry(4.25, .12, .6), darkMat); formulaWing.position.set(0, .48, 4.05); formulaWing.castShadow = true; variants.formula.add(formulaWing);
+      const formulaWingFlap = new THREE.Mesh(new THREE.BoxGeometry(3.7, .1, .28), bodyMaterial); formulaWingFlap.position.set(0, .69, 3.8); formulaWingFlap.castShadow = true; variants.formula.add(formulaWingFlap);
+      for (const x of [-2.05, 2.05]) { const endPlate = new THREE.Mesh(new THREE.BoxGeometry(.13, .7, .72), bodyMaterial); endPlate.position.set(x, .72, 4.0); endPlate.castShadow = true; variants.formula.add(endPlate); }
+      const formulaRearWing = new THREE.Mesh(new THREE.BoxGeometry(3.4, .18, .58), darkMat); formulaRearWing.position.set(0, 1.85, -2.72); formulaRearWing.castShadow = true; variants.formula.add(formulaRearWing);
+      const formulaRearFlap = new THREE.Mesh(new THREE.BoxGeometry(3.18, .12, .32), hoodMaterial); formulaRearFlap.position.set(0, 2.15, -2.72); formulaRearFlap.castShadow = true; variants.formula.add(formulaRearFlap);
+      for (const x of [-1.68, 1.68]) { const rearPlate = new THREE.Mesh(new THREE.BoxGeometry(.13, .9, .64), bodyMaterial); rearPlate.position.set(x, 1.75, -2.72); rearPlate.castShadow = true; variants.formula.add(rearPlate); }
+      for (const x of [-1.15, 1.15]) { const support = new THREE.Mesh(new THREE.BoxGeometry(.14, 1.1, .14), bodyMaterial); support.position.set(x, 1.28, -2.66); variants.formula.add(support); }
+      for (const x of [-.82, .82]) { const pod = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), bodyMaterial); pod.scale.set(.48, .32, 1.3); pod.position.set(x, .86, -.35); pod.castShadow = true; variants.formula.add(pod); const intake = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), darkMat); intake.scale.set(.15, .16, .45); intake.position.set(x * 1.28, .96, -.1); variants.formula.add(intake); }
+      const formulaCockpit = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshPhysicalMaterial({ color: '#101d2a', roughness: .07, metalness: .2, clearcoat: 1 })); formulaCockpit.scale.set(.48, .33, .75); formulaCockpit.position.set(0, 1.26, -.42); variants.formula.add(formulaCockpit);
+      const formulaHalo = new THREE.Mesh(new THREE.TorusGeometry(.54, .07, 8, 18), new THREE.MeshStandardMaterial({ color: '#c7d5e2', metalness: .85, roughness: .2 })); formulaHalo.scale.set(1, .72, 1.2); formulaHalo.rotation.x = Math.PI / 2; formulaHalo.position.set(0, 1.55, -.38); variants.formula.add(formulaHalo);
+      const formulaFin = new THREE.Mesh(new THREE.BoxGeometry(.12, .82, 1.75), bodyMaterial); formulaFin.position.set(0, 1.42, -1.55); formulaFin.castShadow = true; variants.formula.add(formulaFin);
+      const formulaTireMat = new THREE.MeshStandardMaterial({ color: '#07090d', roughness: .72, metalness: .08 });
+      const formulaRimMat = new THREE.MeshStandardMaterial({ color: '#d8e2ea', roughness: .2, metalness: .9 });
+      const formulaTireGeo = new THREE.CylinderGeometry(.78, .78, .62, 24); formulaTireGeo.rotateZ(Math.PI / 2);
+      const formulaRimGeo = new THREE.CylinderGeometry(.43, .43, .635, 18); formulaRimGeo.rotateZ(Math.PI / 2);
+      for (const x of [-1.72, 1.72]) for (const z of [-2.0, 2.35]) {
+        const tire = new THREE.Mesh(formulaTireGeo, formulaTireMat); tire.position.set(x, .74, z); tire.castShadow = true; variants.formula.add(tire);
+        const rim = new THREE.Mesh(formulaRimGeo, formulaRimMat); rim.position.set(x, .74, z); variants.formula.add(rim);
+        const wheelCover = new THREE.Mesh(new THREE.CylinderGeometry(.66, .66, .05, 20), bodyMaterial); wheelCover.rotation.z = Math.PI / 2; wheelCover.position.set(x + Math.sign(x) * .34, .74, z); variants.formula.add(wheelCover);
+      }
+      for (const x of [-1, 1]) for (const z of [-.75, 1.2]) { const arm = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, 1.15, 8), new THREE.MeshStandardMaterial({ color: '#263746', metalness: .8, roughness: .25 })); arm.rotation.z = Math.PI / 2; arm.rotation.y = z > 0 ? -.48 : .48; arm.position.set(x * 1.1, .78, z); variants.formula.add(arm); }
+      const suvCab = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), bodyMaterial); suvCab.scale.set(1.5, 1.02, 1.42); suvCab.position.set(0, 1.92, -.25); suvCab.castShadow = true; variants.suv.add(suvCab);
+      const suvGlass = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), mat('#b8f1ff', .12, .18)); suvGlass.scale.set(1.25, .58, .68); suvGlass.position.set(0, 2.25, .48); variants.suv.add(suvGlass);
+      const suvRack = new THREE.Mesh(new THREE.BoxGeometry(2.25, .12, 1.35), darkMat); suvRack.position.set(0, 3.0, -.3); variants.suv.add(suvRack);
+      const suvGuard = new THREE.Mesh(new THREE.BoxGeometry(2.45, .42, .12), new THREE.MeshStandardMaterial({ color: '#c7d5e2', metalness: .85, roughness: .25 })); suvGuard.position.set(0, .9, 2.5); variants.suv.add(suvGuard);
+      const rodHood = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), bodyMaterial); rodHood.scale.set(1.25, .28, 1.55); rodHood.position.set(0, 1.12, 1.25); rodHood.castShadow = true; variants.hotrod.add(rodHood);
+      for (const x of [-.42, .42]) for (const z of [.82, 1.36]) { const enginePipe = new THREE.Mesh(new THREE.CylinderGeometry(.14, .14, .68, 10), mat('#c4d2dd', .25, .8)); enginePipe.position.set(x, 1.66, z); variants.hotrod.add(enginePipe); }
+      const rodRoof = new THREE.Mesh(new THREE.CapsuleGeometry(.1, 2.3, 5, 14), darkMat); rodRoof.rotation.z = Math.PI / 2; rodRoof.position.set(0, 2.3, -.55); variants.hotrod.add(rodRoof);
+      const rodGrille = new THREE.Mesh(new THREE.BoxGeometry(1.65, .72, .12), new THREE.MeshStandardMaterial({ color: '#dce6ef', metalness: .92, roughness: .18 })); rodGrille.position.set(0, 1.05, 2.58); variants.hotrod.add(rodGrille);
+      Object.entries(variants).forEach(([name, group]) => { group.visible = name === 'racer'; });
+      const baseAccessories = new THREE.Group(); car.add(baseAccessories);
+      const tireMat = new THREE.MeshStandardMaterial({ color: '#080c12', roughness: .78, metalness: .08 });
+      const tireGeo = new THREE.CylinderGeometry(.53, .53, .42, 20); tireGeo.rotateZ(Math.PI / 2);
+      const rimMat = new THREE.MeshStandardMaterial({ color: '#c9d9e8', roughness: .2, metalness: .9 });
+      const rimGeo = new THREE.CylinderGeometry(.31, .31, .435, 16); rimGeo.rotateZ(Math.PI / 2);
+      for (const x of [-1.62, 1.62]) for (const z of [-1.45, 1.45]) {
+        const tire = new THREE.Mesh(tireGeo, tireMat); tire.position.set(x, .55, z); tire.castShadow = true; baseAccessories.add(tire);
+        const rim = new THREE.Mesh(rimGeo, rimMat); rim.position.set(x, .55, z); baseAccessories.add(rim);
+        const hub = new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 8), darkMat); hub.position.set(x + Math.sign(x) * .23, .55, z); baseAccessories.add(hub);
+      }
       const lampMat = new THREE.MeshStandardMaterial({ color: '#fff6b5', emissive: '#ffd85a', emissiveIntensity: 1.7 });
-      for (const x of [-.95, .95]) { const lamp = new THREE.Mesh(new THREE.BoxGeometry(.45, .18, .1), lampMat); lamp.position.set(x, 1.08, 2.36); car.add(lamp); }
-      for (const x of [-.78, .78]) { const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(.14, .14, .36, 10), darkMat); exhaust.rotation.x = Math.PI / 2; exhaust.position.set(x, .8, -2.43); car.add(exhaust); }
+      for (const x of [-.95, .95]) { const lamp = new THREE.Mesh(new THREE.SphereGeometry(.25, 14, 10), lampMat); lamp.scale.set(1, .5, .42); lamp.position.set(x, 1.08, 2.28); baseAccessories.add(lamp); }
+      const tailMat = new THREE.MeshStandardMaterial({ color: '#ff3b45', emissive: '#c51020', emissiveIntensity: 1.7 });
+      for (const x of [-.95, .95]) { const tail = new THREE.Mesh(new THREE.SphereGeometry(.18, 12, 8), tailMat); tail.scale.set(1.3, .55, .35); tail.position.set(x, .98, -2.4); baseAccessories.add(tail); }
+      for (const x of [-.78, .78]) { const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(.14, .14, .36, 10), darkMat); exhaust.rotation.x = Math.PI / 2; exhaust.position.set(x, .8, -2.43); baseAccessories.add(exhaust); }
       const underglow = new THREE.PointLight(hoodColor, 1.1, 6, 2); underglow.position.set(0, .35, 0); car.add(underglow);
       const flame = new THREE.Mesh(new THREE.ConeGeometry(.52, 1.8, 12), new THREE.MeshStandardMaterial({ color: '#ffb12e', emissive: '#ff7100', emissiveIntensity: 3.5 }));
       flame.rotation.x = -Math.PI / 2; flame.position.set(0, .9, -3.05); flame.visible = false; car.add(flame);
-      car.userData = { flame, bodyMaterial, hoodMaterial: hood.material, underglow, variants };
+      const spikes = new THREE.Group();
+      const spikeMat = new THREE.MeshStandardMaterial({ color: '#c9d2dc', emissive: '#1d2a38', emissiveIntensity: .22, metalness: .92, roughness: .16 });
+      const spikeGeo = new THREE.ConeGeometry(.13, .92, 8);
+      const spinePositions = [];
+      for (const x of [-1.1, -.55, 0, .55, 1.1]) for (const z of [-1.25, -.62, .05, .72, 1.32]) spinePositions.push([x, 1.45 + (z < .5 ? .12 : 0), z, x * .32, 1, z * .2]);
+      for (const z of [-1.4, -.75, -.1, .55, 1.2]) {
+        spinePositions.push([-1.58, 1.05, z, -1, .26, z * .15], [1.58, 1.05, z, 1, .26, z * .15]);
+      }
+      for (const x of [-1.05, -.5, 0, .5, 1.05]) {
+        spinePositions.push([x, 1.04, 2.24, x * .15, .22, 1], [x, 1.04, -2.24, x * .15, .22, -1]);
+      }
+      for (const [x, y, z, nx, ny, nz] of spinePositions) {
+        const spike = new THREE.Mesh(spikeGeo, spikeMat);
+        spike.position.set(x, y, z);
+        spike.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(nx, ny, nz).normalize());
+        spike.scale.setScalar(.78 + ((Math.abs(x * 11 + z * 7) % 4) * .07));
+        spike.castShadow = true; spikes.add(spike);
+      }
+      spikes.visible = false; car.add(spikes);
+      car.userData = { flame, spikes, bodyMaterial, hoodMaterial: hood.material, underglow, variants, baseShell, baseAccessories };
       scene.add(car); return car;
     }
-    const playerCarMat = mat('#1678ff', .35, .18);
+    const playerCarMat = new THREE.MeshPhysicalMaterial({ color: '#1678ff', roughness: .18, metalness: .55, clearcoat: 1, clearcoatRoughness: .12 });
     const car = makeCar(playerCarMat, '#64b4ff');
-    car.position.set(-18, 0, 0); car.rotation.y = Math.PI / 2;
-    const opponent = makeCar(orangeMat, '#ffc266');
-    opponent.position.set(18, 0, 0); opponent.rotation.y = -Math.PI / 2;
+    car.position.set(-24, 0, 0); car.rotation.order = 'YXZ'; car.rotation.y = Math.PI / 2;
+    const opponentCarMat = new THREE.MeshPhysicalMaterial({ color: '#ff8a27', roughness: .2, metalness: .5, clearcoat: 1, clearcoatRoughness: .12 });
+    const opponent = makeCar(opponentCarMat, '#ffc266');
+    opponent.position.set(24, 0, 0); opponent.rotation.y = -Math.PI / 2;
+    function makeTeamBot(team, slot) {
+      const colors = team === 'blue' ? ['#247ce7', '#8ed2ff'] : ['#df5428', '#ffd06d'];
+      const material = new THREE.MeshPhysicalMaterial({ color: colors[0], roughness: .2, metalness: .5, clearcoat: 1, clearcoatRoughness: .12 });
+      const botCar = makeCar(material, colors[1]); botCar.visible = false;
+      return { team, slot, car: botCar, boosting: false, state: { x: 0, z: 0, y: 0, vx: 0, vz: 0, angle: 0 } };
+    }
+    const teamBots = [makeTeamBot('blue', 0), makeTeamBot('blue', 1), makeTeamBot('orange', 0), makeTeamBot('orange', 1)];
+    const garagePreviewScene = new THREE.Scene();
+    const garagePreviewCamera = new THREE.PerspectiveCamera(34, 340 / 210, .1, 100);
+    garagePreviewCamera.position.set(8.6, 4.7, 10.4); garagePreviewCamera.lookAt(0, 1.15, 0);
+    const garagePreviewRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    garagePreviewRenderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    garagePreviewRenderer.setSize(340, 210, false);
+    garagePreviewRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    garagePreviewRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    garagePreviewRenderer.toneMappingExposure = 1.25;
+    garagePreviewRenderer.shadowMap.enabled = true;
+    garagePreviewRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    garagePreviewHost.appendChild(garagePreviewRenderer.domElement);
+    const garagePreviewCarMat = new THREE.MeshPhysicalMaterial({ color: '#1678ff', roughness: .18, metalness: .55, clearcoat: 1, clearcoatRoughness: .12 });
+    const garagePreviewCar = makeCar(garagePreviewCarMat, '#64b4ff');
+    scene.remove(garagePreviewCar);
+    garagePreviewScene.add(garagePreviewCar);
+    const garageFloor = new THREE.Mesh(new THREE.CircleGeometry(7, 48), new THREE.MeshStandardMaterial({ color: '#0b2a40', roughness: .4, metalness: .35, transparent: true, opacity: .9 }));
+    garageFloor.rotation.x = -Math.PI / 2; garageFloor.receiveShadow = true; garagePreviewScene.add(garageFloor);
+    const garageGlow = new THREE.Mesh(new THREE.RingGeometry(3.4, 3.55, 48), new THREE.MeshBasicMaterial({ color: '#4ed3ff', transparent: true, opacity: .8 }));
+    garageGlow.rotation.x = -Math.PI / 2; garageGlow.position.y = .015; garagePreviewScene.add(garageGlow);
+    const garageKeyLight = new THREE.DirectionalLight('#e3f7ff', 3.4); garageKeyLight.position.set(5, 9, 6); garageKeyLight.castShadow = true; garagePreviewScene.add(garageKeyLight);
+    const garageFillLight = new THREE.PointLight('#4fbfff', 15, 18, 2); garageFillLight.position.set(-5, 3, 1); garagePreviewScene.add(garageFillLight);
+    const garageRimLight = new THREE.PointLight('#ff9c47', 11, 15, 2); garageRimLight.position.set(3, 4, -6); garagePreviewScene.add(garageRimLight);
+    garagePreviewScene.add(new THREE.AmbientLight('#688ba4', 2.2));
+    const usernameStorageKey = 'rocket-soccer-player-name-v1';
+    function cleanUsername(value, fallback) {
+      return String(value || '').replace(/[^a-z0-9 _-]/gi, '').trim().slice(0, 12) || fallback;
+    }
+    let playerUsername = cleanUsername(usernameInput.value, 'PLAYER');
+    try {
+      const savedUsername = localStorage.getItem(usernameStorageKey);
+      if (savedUsername) { playerUsername = cleanUsername(savedUsername, 'PLAYER'); usernameInput.value = playerUsername; }
+    } catch { /* The game can still run if browser storage is turned off. */ }
+    const profileDirectoryKey = 'rocket-soccer-local-profiles-v1';
+    let localProfiles = {}, activeProfileId = `guest-${playerUsername.toLowerCase()}`;
+    try { localProfiles = JSON.parse(localStorage.getItem(profileDirectoryKey) || '{}') || {}; } catch { localProfiles = {}; }
+    function profileStamp(text) {
+      let value = 2166136261;
+      for (let i = 0; i < text.length; i++) value = Math.imul(value ^ text.charCodeAt(i), 16777619);
+      return (value >>> 0).toString(36);
+    }
+    function migrateLegacyGarage(profileName) {
+      const currentKey = `${economyKeyPrefix}${profileName}`;
+      try {
+        if (localStorage.getItem(currentKey)) return;
+        const guestGarage = localStorage.getItem(`${economyKeyPrefix}guest-${profileName}`);
+        if (guestGarage) { localStorage.setItem(currentKey, guestGarage); return; }
+        for (let index = 0; index < localStorage.length; index++) {
+          const key = localStorage.key(index);
+          if (key?.startsWith(`${economyKeyPrefix}${profileName}-`)) { localStorage.setItem(currentKey, localStorage.getItem(key)); return; }
+        }
+      } catch { /* The profile can still start fresh if browser storage is unavailable. */ }
+    }
+    function finishProfileLogin(name, password) {
+      const profileName = name.toLowerCase(), stamp = profileStamp(`${profileName}:${password}`), existing = localProfiles[profileName];
+      if (existing && existing.stamp !== stamp) { profileStatus.textContent = 'That username is already taken on this browser. Enter its correct password.'; return; }
+      localProfiles[profileName] = { stamp };
+      try { localStorage.setItem(profileDirectoryKey, JSON.stringify(localProfiles)); } catch { /* Profile stays open for this visit. */ }
+      playerUsername = name; usernameInput.value = name; activeProfileId = profileName; migrateLegacyGarage(profileName);
+      try { localStorage.setItem(usernameStorageKey, playerUsername); } catch { /* Name stays for this visit. */ }
+      loadGarage(); updateRankDisplays(); profilePassword.value = '';
+      profileStatus.textContent = existing ? `Loaded ${playerUsername}'s local profile.` : `Created and locked ${playerUsername}'s local profile.`;
+    }
+    function openLocalProfile() {
+      const name = cleanUsername(usernameInput.value, '');
+      const password = profilePassword.value;
+      if (!name || password.length < 4) { profileStatus.textContent = 'Use a name and a password with at least 4 characters.'; return; }
+      finishProfileLogin(name, password);
+    }
+    let opponentUsername = 'PLAYER 2';
+    function rankBadgeInfo(rank) {
+      const tier = String(rank || 'ROOKIE');
+      if (tier === 'CHAMPION') return { key: 'champion', mark: 'C', color: '#d98aff', dark: '#25034d', main: '#8a2be2', light: '#f0b4ff' };
+      if (tier === 'DIAMOND') return { key: 'diamond', mark: '◆', color: '#b8c7ff', dark: '#202868', main: '#6d7cff', light: '#dce5ff' };
+      if (tier === 'PLATINUM') return { key: 'platinum', mark: 'P', color: '#a4fff0', dark: '#075d64', main: '#20c8b6', light: '#b7fff5' };
+      if (tier.startsWith('GOLD')) return { key: 'gold', mark: tier.endsWith('II') ? 'II' : 'I', color: '#ffe77b', dark: '#745000', main: '#e7a918', light: '#fff29d' };
+      if (tier.startsWith('SILVER')) return { key: 'silver', mark: tier.endsWith('II') ? 'II' : 'I', color: '#eff7ff', dark: '#4e6175', main: '#a9b9ca', light: '#f4faff' };
+      if (tier.startsWith('BRONZE')) return { key: 'bronze', mark: tier.endsWith('II') ? 'II' : 'I', color: '#ffc18b', dark: '#653322', main: '#b96b42', light: '#ffd0a4' };
+      return { key: 'rookie', mark: 'R', color: '#b9ddf2', dark: '#263c50', main: '#5f839d', light: '#c4e9ff' };
+    }
+    function badgeArtwork(info) {
+      const { key, dark, main, light } = info;
+      if (key === 'rookie') return `<path fill="${dark}" d="M32 3 54 16v31L32 61 10 47V16z"/><path fill="${main}" d="M32 8 49 18v25L32 55 15 43V18z"/><path fill="${light}" d="m20 24 12 11 12-11v9L32 45 20 33z"/>`;
+      if (key === 'platinum') return `<path fill="${dark}" d="m32 3 25 18-10 35H17L7 21z"/><path fill="${main}" d="m32 8 19 15-8 27H21l-8-27z"/><path fill="${light}" d="m32 12 13 12-13 8-13-8z"/><path fill="${light}" opacity=".65" d="m22 39 10 9 10-9-3 10H25z"/>`;
+      if (key === 'diamond') return `<path fill="${dark}" d="m32 2 25 18-8 29-17 13L15 49 7 20z"/><path fill="${main}" d="m32 7 19 15-6 23-13 10-13-10-6-23z"/><path fill="${light}" d="m32 9 12 14-12 27-12-27z"/><path fill="#fff" opacity=".72" d="m32 9 12 14-12 5-12-5z"/>`;
+      if (key === 'champion') return `<path fill="${dark}" d="M5 22 18 8l7 9 7-14 7 14 7-9 13 14-7 27-20 12L12 49z"/><path fill="${main}" d="m10 24 10-10 7 11 5-14 5 14 7-11 10 10-6 20-16 10-16-10z"/><path fill="${light}" d="m16 31 10 3 6 13 6-13 10-3-5 12-11 8-11-8z"/><path fill="${light}" d="m20 17 5 6 7-14 7 14 5-6-3 12H23z"/>`;
+      return `<path fill="${dark}" d="m4 23 14-12 7 8 7-12 7 12 7-8 14 12-9 15-12 3-12-3z"/><path fill="${main}" d="m10 25 9-8 7 8 6-10 6 10 7-8 9 8-7 10-15 8-15-8z"/><path fill="${light}" d="m17 28 9 3 6 7 6-7 9-3-6 10-9 6-9-6z"/><path fill="${light}" opacity=".8" d="m22 17 10 8 10-8-4 12H26z"/>`;
+    }
+    function makeRankBadge(rank) {
+      const info = rankBadgeInfo(rank);
+      const badge = document.createElement('span'); badge.className = `rank-badge ${info.key}`; badge.setAttribute('aria-label', `${rank} rank`); badge.title = rank;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.classList.add('rank-badge-svg'); svg.setAttribute('viewBox', '0 0 64 64'); svg.setAttribute('aria-hidden', 'true'); svg.innerHTML = badgeArtwork(info);
+      const mark = document.createElement('span'); mark.className = 'rank-badge-mark'; mark.textContent = info.mark; badge.append(svg, mark); return badge;
+    }
+    function drawNameplate(nameplate, username, rank, color) {
+      const { context, texture } = nameplate;
+      context.clearRect(0, 0, 512, 128);
+      context.fillStyle = '#071321d9'; context.roundRect(8, 8, 496, 112, 42); context.fill();
+      context.strokeStyle = color; context.lineWidth = 8; context.roundRect(8, 8, 496, 112, 42); context.stroke();
+      const badge = rankBadgeInfo(rank);
+      context.save(); context.translate(59, 62); context.beginPath(); context.moveTo(0, -31); context.lineTo(27, -20); context.lineTo(22, 20); context.lineTo(0, 34); context.lineTo(-22, 20); context.lineTo(-27, -20); context.closePath(); context.fillStyle = badge.color; context.fill();
+      context.beginPath(); context.moveTo(0, -23); context.lineTo(18, -15); context.lineTo(14, 14); context.lineTo(0, 23); context.lineTo(-14, 14); context.lineTo(-18, -15); context.closePath(); context.fillStyle = '#172434'; context.fill();
+      context.fillStyle = '#ffffff'; context.font = 'bold 18px system-ui'; context.textAlign = 'center'; context.fillText(badge.mark, 0, 7); context.restore();
+      context.fillStyle = '#f4fbff'; context.font = 'bold 44px system-ui'; context.textAlign = 'center'; context.fillText(username, 256, 58);
+      context.fillStyle = color; context.font = 'bold 21px system-ui'; context.fillText(rank, 256, 92);
+      texture.needsUpdate = true;
+    }
+    function addNameplate(owner, username, rank, color) {
+      const label = document.createElement('canvas'); label.width = 512; label.height = 128;
+      const context = label.getContext('2d');
+      const texture = new THREE.CanvasTexture(label); texture.colorSpace = THREE.SRGBColorSpace;
+      const plate = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false }));
+      plate.position.set(0, 3.75, 0); plate.scale.set(4.3, 1.08, 1); owner.add(plate);
+      const nameplate = { context, texture }; drawNameplate(nameplate, username, rank, color); return nameplate;
+    }
+    const playerNameplate = addNameplate(car, playerUsername, 'ROOKIE', '#68bbff');
+    const opponentNameplate = addNameplate(opponent, 'NOVA BOT', 'CHALLENGER', '#ffad55');
     const ballVisual = new THREE.Group();
     const ball = new THREE.Mesh(new THREE.SphereGeometry(ballR, 32, 24), mat('#f4f7ff', .3, .05));
     ball.castShadow = true; ball.receiveShadow = true; ballVisual.add(ball);
     const ballSeams = new THREE.Mesh(new THREE.IcosahedronGeometry(ballR * 1.008, 2), new THREE.MeshStandardMaterial({ color: '#26374c', wireframe: true, transparent: true, opacity: .65, roughness: .45 }));
     ballSeams.rotation.set(.25, .4, .1); ballVisual.add(ballSeams);
+    const ballGlow = new THREE.Mesh(new THREE.SphereGeometry(ballR * 1.23, 24, 16), new THREE.MeshBasicMaterial({ color: '#83dfff', transparent: true, opacity: .17, side: THREE.BackSide })); ballVisual.add(ballGlow);
+    const ballLight = new THREE.PointLight('#bdefff', 2.4, 12, 2); ballVisual.add(ballLight);
     ballVisual.position.set(0, ballR, 0); scene.add(ballVisual);
+    const rumbleEffects = new THREE.Group(); scene.add(rumbleEffects);
+    function makeTether(color) {
+      const geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+      const line = new THREE.Line(geometry, new THREE.LineBasicMaterial({ color, transparent: true, opacity: .9 })); line.visible = false; rumbleEffects.add(line); return line;
+    }
+    const magnetTether = makeTether('#b866ff'), plungerTether = makeTether('#ffd25b'), hookTether = makeTether('#63d8ff');
+    const plungerHead = new THREE.Group();
+    const plungerCup = new THREE.Mesh(new THREE.CylinderGeometry(.5, .98, .56, 18), new THREE.MeshStandardMaterial({ color: '#e4353e', roughness: .4, metalness: .05 }));
+    const plungerHandle = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, 1.3, 10), new THREE.MeshStandardMaterial({ color: '#d08a48', roughness: .62 }));
+    plungerCup.position.y = .27; plungerHandle.position.y = -.62; plungerHead.add(plungerCup, plungerHandle); plungerHead.visible = false; rumbleEffects.add(plungerHead);
+    const magnetVisual = new THREE.Group();
+    const magnetArc = new THREE.Mesh(new THREE.TorusGeometry(1.18, .19, 10, 22, Math.PI * 1.45), new THREE.MeshBasicMaterial({ color: '#c373ff' })); magnetArc.rotation.z = Math.PI; magnetVisual.add(magnetArc);
+    for (const x of [-.82, .82]) { const tip = new THREE.Mesh(new THREE.BoxGeometry(.48, .58, .42), new THREE.MeshBasicMaterial({ color: x < 0 ? '#ff4e62' : '#5bc9ff' })); tip.position.set(x, -.9, 0); magnetVisual.add(tip); }
+    magnetVisual.visible = false; rumbleEffects.add(magnetVisual);
+    const hookVisual = new THREE.Mesh(new THREE.TorusGeometry(.9, .15, 8, 18, Math.PI * 1.4), new THREE.MeshBasicMaterial({ color: '#6ce6ff' })); hookVisual.visible = false; rumbleEffects.add(hookVisual);
+    const bootVisual = new THREE.Group();
+    const bootSole = new THREE.Mesh(new THREE.BoxGeometry(1.7, .35, .8), new THREE.MeshBasicMaterial({ color: '#e85b32' })); bootSole.position.z = .38; bootVisual.add(bootSole);
+    const bootLeg = new THREE.Mesh(new THREE.BoxGeometry(.72, 1.5, .72), new THREE.MeshBasicMaterial({ color: '#ffb05e' })); bootLeg.position.set(-.28, .78, -.15); bootVisual.add(bootLeg); bootVisual.visible = false; rumbleEffects.add(bootVisual);
+    const freezeShell = new THREE.Mesh(new THREE.SphereGeometry(ballR * 1.7, 20, 16), new THREE.MeshBasicMaterial({ color: '#8feaff', transparent: true, opacity: .52, wireframe: true })); freezeShell.visible = false; rumbleEffects.add(freezeShell);
+    const tornadoVisual = new THREE.Mesh(new THREE.ConeGeometry(2.55, 7.2, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#c7b7ff', transparent: true, opacity: .48, side: THREE.DoubleSide })); tornadoVisual.visible = false; rumbleEffects.add(tornadoVisual);
+    const powerAura = new THREE.Mesh(new THREE.TorusGeometry(3.05, .2, 8, 32), new THREE.MeshBasicMaterial({ color: '#ffb72b', transparent: true, opacity: .95 })); powerAura.rotation.x = Math.PI / 2; powerAura.visible = false; rumbleEffects.add(powerAura);
+    const impactBurst = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: '#ffef8a', transparent: true, opacity: .65, wireframe: true })); impactBurst.visible = false; rumbleEffects.add(impactBurst);
+    const botDisruptRing = new THREE.Mesh(new THREE.TorusGeometry(2.5, .2, 8, 28), new THREE.MeshBasicMaterial({ color: '#ff4f8d', transparent: true, opacity: .95 })); botDisruptRing.rotation.x = Math.PI / 2; botDisruptRing.visible = false; rumbleEffects.add(botDisruptRing);
+    const swapRingA = new THREE.Mesh(new THREE.TorusGeometry(2.8, .16, 8, 28), new THREE.MeshBasicMaterial({ color: '#f3a9ff', transparent: true, opacity: .95 }));
+    const swapRingB = swapRingA.clone(); swapRingA.rotation.x = swapRingB.rotation.x = Math.PI / 2; swapRingA.visible = swapRingB.visible = false; rumbleEffects.add(swapRingA, swapRingB);
+    function setTether(line, from, to) {
+      const positions = line.geometry.attributes.position.array;
+      positions[0] = from.x; positions[1] = from.y; positions[2] = from.z; positions[3] = to.x; positions[4] = to.y; positions[5] = to.z;
+      line.geometry.attributes.position.needsUpdate = true;
+    }
     const vehicleStyles = {
       racer: { body: '#1678ff', hood: '#64b4ff', scale: 1 },
       buggy: { body: '#6ebd3d', hood: '#c2ed70', scale: 1.03 },
-      truck: { body: '#a55be5', hood: '#d3a5ff', scale: 1.08 }
+      truck: { body: '#a55be5', hood: '#d3a5ff', scale: 1.08 },
+      street: { body: '#e94858', hood: '#ff9a92', scale: 1.02 },
+      rally: { body: '#f0a223', hood: '#ffe080', scale: 1.05 },
+      van: { body: '#22a8a0', hood: '#84e3d8', scale: 1.1 },
+      formula: { body: '#f1f4f7', hood: '#ff4053', scale: 1.1 },
+      suv: { body: '#3d6ee8', hood: '#a8c7ff', scale: 1.12 },
+      hotrod: { body: '#c13b2b', hood: '#ffb05a', scale: 1.03 }
+    };
+    const carCatalog = {
+      racer: { name: 'Racer', speed: 72, grip: 76, weight: 65, cost: 0 },
+      buggy: { name: 'Off Road', speed: 68, grip: 89, weight: 73, cost: 80 },
+      truck: { name: 'Power Truck', speed: 65, grip: 72, weight: 96, cost: 120 },
+      street: { name: 'Street GT', speed: 82, grip: 74, weight: 70, cost: 145 },
+      rally: { name: 'Rally Pro', speed: 76, grip: 91, weight: 74, cost: 175 },
+      van: { name: 'Turbo Van', speed: 66, grip: 70, weight: 92, cost: 190 },
+      formula: { name: 'Formula X', speed: 94, grip: 79, weight: 48, cost: 360 },
+      suv: { name: 'Apex SUV', speed: 70, grip: 83, weight: 89, cost: 225 },
+      hotrod: { name: 'Hot Rod', speed: 86, grip: 67, weight: 60, cost: 270 }
     };
     const ballStyles = {
       classic: { base: '#f4f7ff', seams: '#26374c', glow: '#000000', intensity: 0 },
       gold: { base: '#dba72b', seams: '#60400c', glow: '#d57d08', intensity: .42 },
       neon: { base: '#39d9e8', seams: '#17215d', glow: '#067acb', intensity: .85 }
     };
+    let selectedVehicle = 'racer';
+    function styleCar(target, styleName, colors = vehicleStyles[styleName]) {
+      const style = vehicleStyles[styleName]; if (!style || !colors) return;
+      target.userData.bodyMaterial.color.set(colors.body);
+      target.userData.hoodMaterial.color.set(colors.hood);
+      target.userData.underglow.color.set(colors.body);
+      Object.entries(target.userData.variants).forEach(([name, group]) => { group.visible = name === styleName; });
+      target.userData.baseShell.visible = styleName !== 'formula';
+      target.userData.baseAccessories.visible = styleName !== 'formula';
+      target.scale.setScalar(style.scale);
+    }
+    function updateOpponentLook() {
+      if (gameMode === 'mirror') {
+        // The real mirror bot copies the target car's state. Matching its shape makes that obvious.
+        styleCar(opponent, selectedVehicle);
+      } else {
+        styleCar(opponent, 'racer', { body: '#e35e2d', hood: '#ffc266' });
+      }
+    }
     function applyVehicle(styleName) {
-      const style = vehicleStyles[styleName]; if (!style) return;
-      car.userData.bodyMaterial.color.set(style.body);
-      car.userData.hoodMaterial.color.set(style.hood);
-      car.userData.underglow.color.set(style.body);
-      Object.entries(car.userData.variants).forEach(([name, group]) => { group.visible = name === styleName; });
-      car.scale.setScalar(style.scale);
+      if (!vehicleStyles[styleName]) return;
+      selectedVehicle = styleName;
+      styleCar(car, styleName);
+      updateOpponentLook();
     }
     function applyBallStyle(styleName) {
       const style = ballStyles[styleName]; if (!style) return;
       ball.material.color.set(style.base); ball.material.emissive.set(style.glow); ball.material.emissiveIntensity = style.intensity;
       ballSeams.material.color.set(style.seams);
+      ballGlow.material.color.set(style.glow === '#000000' ? '#83dfff' : style.glow); ballLight.color.set(style.glow === '#000000' ? '#bdefff' : style.glow);
     }
     const keys = new Set();
-    const carState = { x: -18, z: 0, y: 0, vx: 0, vz: 0, angle: Math.PI / 2, vy: 0, grounded: true };
-    const opponentState = { x: 18, z: 0, y: 0, vx: 0, vz: 0, angle: -Math.PI / 2, vy: 0, grounded: true };
+    const carState = { x: -24, z: 0, y: 0, vx: 0, vz: 0, angle: Math.PI / 2, vy: 0, grounded: true, wallSide: 0, wallTimer: 0, jumpCount: 0, flipTimer: 0 };
+    const opponentState = { x: 24, z: 0, y: 0, vx: 0, vz: 0, angle: -Math.PI / 2, vy: 0, grounded: true, wallSide: 0, wallTimer: 0 };
     const ballState = { x: 0, y: ballR, z: 0, vx: 0, vy: 0, vz: 0 };
     let blue = 0, orange = 0, last = performance.now(), goalPause = 0;
     let matchLength = 3 * 60, timeLeft = matchLength, matchOver = false;
-    let boost = 100;
-    let gameStarted = false, selectedMinutes = 3;
+    let boost = 100, opponentBoost = 100, opponentBoosting = false;
+    let gameStarted = false, selectedMinutes = 3, gameMode = 'classic';
+    function teamBotCount() { return gameMode === 'twovtwo' ? 1 : gameMode === 'threevthree' ? 2 : 0; }
+    function activeTeamBots() { const count = teamBotCount(); return teamBots.filter(bot => bot.slot < count); }
+    function updateTeamBotVisibility() { const count = teamBotCount(); teamBots.forEach(bot => { bot.car.visible = bot.slot < count; }); }
+    const confetti = [], confettiGeometry = new THREE.SphereGeometry(.09, 8, 6);
+    const boostTrail = [], boostTrailGeometry = new THREE.SphereGeometry(.12, 8, 6);
+    let goalShake = 0, celebrationTimer, crowdCheer = 0, kickoffTimer = 0, trailTimer = 0;
+    const rankTiers = [
+      { points: 0, name: 'ROOKIE' }, { points: 60, name: 'BRONZE I' }, { points: 140, name: 'BRONZE II' },
+      { points: 240, name: 'SILVER I' }, { points: 360, name: 'SILVER II' }, { points: 500, name: 'GOLD I' },
+      { points: 680, name: 'GOLD II' }, { points: 880, name: 'PLATINUM' }, { points: 1120, name: 'DIAMOND' },
+      { points: 1400, name: 'CHAMPION' }
+    ];
+    const leaderboardKey = 'rocket-soccer-local-leaderboard-v1';
+    let leaderboardData = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(leaderboardKey) || '[]');
+      leaderboardData = Array.isArray(saved) ? saved.filter(entry => entry && typeof entry.name === 'string' && Number.isFinite(entry.points)) : [];
+    } catch { leaderboardData = []; }
+    const tjRecord = leaderboardData.find(entry => entry.name.toLowerCase() === 'tj');
+    if (tjRecord) { tjRecord.points = Math.max(1400, tjRecord.points); tjRecord.wins = Math.max(1, tjRecord.wins || 0); }
+    else leaderboardData.push({ name: 'TJ', points: 1400, wins: 1, games: 1 });
+    try { localStorage.setItem(leaderboardKey, JSON.stringify(leaderboardData)); } catch { /* Champion rank works for this visit. */ }
+    function rankFor(points) {
+      return rankTiers.filter(tier => points >= tier.points).at(-1).name;
+    }
+    function pointsFor(name) {
+      return leaderboardData.find(entry => entry.name.toLowerCase() === name.toLowerCase())?.points || 0;
+    }
+    function updateRankDisplays() {
+      const bluePoints = pointsFor(playerUsername), orangePoints = pointsFor(opponentUsername);
+      const blueRank = rankFor(bluePoints), orangeRank = rankFor(orangePoints);
+      rankPreview.replaceChildren(makeRankBadge(blueRank), document.createTextNode(`${blueRank} · ${bluePoints} RP`));
+      opponentRankPreview.replaceChildren(makeRankBadge(orangeRank), document.createTextNode(`${orangeRank} · ${orangePoints} RP`));
+      drawNameplate(playerNameplate, playerUsername.toUpperCase(), blueRank, '#68bbff');
+      if (gameMode === 'local') drawNameplate(opponentNameplate, opponentUsername.toUpperCase(), orangeRank, '#ffad55');
+    }
+    function renderLeaderboard() {
+      const leaders = [...leaderboardData].sort((a, b) => b.points - a.points || b.wins - a.wins || a.name.localeCompare(b.name)).slice(0, 6);
+      leaderboardList.replaceChildren();
+      if (!leaders.length) {
+        const empty = document.createElement('li'); empty.textContent = 'Play a ranked match to appear here.'; leaderboardList.append(empty); return;
+      }
+      leaders.forEach((entry, index) => {
+        const row = document.createElement('li');
+        const place = document.createElement('span'); place.className = 'leader-rank'; place.textContent = `#${index + 1}`;
+        const name = document.createElement('span'); name.textContent = entry.name;
+        const rank = rankFor(entry.points);
+        const score = document.createElement('span'); score.className = 'leader-tier'; score.append(makeRankBadge(rank));
+        const tierCopy = document.createElement('span'); tierCopy.className = 'leader-tier-copy'; tierCopy.textContent = `${rank} · ${entry.points} RP`; score.append(tierCopy);
+        row.append(place, name, score); leaderboardList.append(row);
+      });
+    }
+    function addRankResult(name, result) {
+      let entry = leaderboardData.find(item => item.name.toLowerCase() === name.toLowerCase());
+      if (!entry) { entry = { name, points: 0, wins: 0, games: 0 }; leaderboardData.push(entry); }
+      entry.games += 1;
+      if (result === 'win') { entry.points += 30; entry.wins += 1; }
+      else if (result === 'draw') entry.points += 15;
+      else entry.points = Math.max(0, entry.points + 6);
+    }
+    function recordRankedMatch() {
+      if (gameMode === 'mirror') return;
+      const blueResult = blue === orange ? 'draw' : blue > orange ? 'win' : 'loss';
+      addRankResult(playerUsername, blueResult);
+      if (gameMode === 'local') addRankResult(opponentUsername, blueResult === 'win' ? 'loss' : blueResult === 'loss' ? 'win' : 'draw');
+      try { localStorage.setItem(leaderboardKey, JSON.stringify(leaderboardData)); } catch { /* Leaderboard still works until the page is closed. */ }
+      updateRankDisplays(); renderLeaderboard();
+    }
+    const economyKeyPrefix = 'rocket-soccer-garage-v2-';
+    let credits = 0, upgrades = { engine: 0, boost: 0, grip: 0 };
+    let unlockedCars = ['racer'], garagePreviewVehicle = 'racer', lootBoxes = 1, selectedCelebration = 'galaxy', lootOpeningTimer;
+    function loadGarage() {
+      credits = 0; upgrades = { engine: 0, boost: 0, grip: 0 }; unlockedCars = ['racer']; selectedVehicle = 'racer'; garagePreviewVehicle = 'racer'; lootBoxes = 1; selectedCelebration = 'galaxy';
+      try {
+        const savedGarage = JSON.parse(localStorage.getItem(`${economyKeyPrefix}${activeProfileId}`) || '{}');
+        credits = Math.max(0, Math.floor(Number(savedGarage.credits) || 0));
+        for (const type of Object.keys(upgrades)) upgrades[type] = THREE.MathUtils.clamp(Math.floor(Number(savedGarage.upgrades?.[type]) || 0), 0, 5);
+        if (Array.isArray(savedGarage.unlockedCars)) unlockedCars = [...new Set(savedGarage.unlockedCars.filter(carId => carCatalog[carId]))];
+        if (!unlockedCars.includes('racer')) unlockedCars.unshift('racer');
+        if (unlockedCars.includes(savedGarage.selectedVehicle)) selectedVehicle = savedGarage.selectedVehicle;
+        if (Number.isFinite(Number(savedGarage.lootBoxes))) lootBoxes = Math.max(0, Math.floor(Number(savedGarage.lootBoxes)));
+        if (['galaxy', 'fireworks', 'neon'].includes(savedGarage.selectedCelebration)) selectedCelebration = savedGarage.selectedCelebration;
+        garagePreviewVehicle = selectedVehicle;
+      } catch { /* A fresh garage is used if browser storage is unavailable. */ }
+      applyVehicle(selectedVehicle);
+      updateGarage();
+    }
+    function maxBoost() { return 100 + upgrades.boost * 20; }
+    function upgradeCost(type) { return 30 + upgrades[type] * 35; }
+    function saveGarage() { try { localStorage.setItem(`${economyKeyPrefix}${activeProfileId}`, JSON.stringify({ credits, upgrades, unlockedCars, selectedVehicle, lootBoxes, selectedCelebration })); } catch { /* Garage works for this open game. */ } }
+    function updateGarage() {
+      creditValue.textContent = credits;
+      upgradeButtons.forEach(button => {
+        const type = button.dataset.upgrade, level = upgrades[type], cost = upgradeCost(type), label = button.querySelector('strong');
+        label.textContent = level >= 5 ? 'MAX LEVEL' : `LEVEL ${level} · ${cost}`;
+        button.disabled = level >= 5 || credits < cost;
+      });
+      celebrationButtons.forEach(button => button.classList.toggle('active', button.dataset.celebration === selectedCelebration));
+      lootCount.textContent = `${lootBoxes} ${lootBoxes === 1 ? 'BOX' : 'BOXES'} READY`;
+      openLootButton.disabled = lootBoxes <= 0;
+      shopCredit.textContent = `CREDITS ${credits}`;
+      const shopCosts = { box: 100, upgrade: 140, voucher: 280 };
+      shopItems.forEach(button => { button.disabled = credits < shopCosts[button.dataset.shopItem]; });
+      updateCarGarage();
+    }
+    function updateCarGarage() {
+      const spec = carCatalog[garagePreviewVehicle]; if (!spec) return;
+      const owned = unlockedCars.includes(garagePreviewVehicle), equipped = selectedVehicle === garagePreviewVehicle;
+      updateGaragePreview();
+      garageCarName.textContent = spec.name;
+      garageCarStatus.textContent = owned ? (equipped ? 'OWNED · EQUIPPED' : 'OWNED · READY TO EQUIP') : `LOCKED · ${spec.cost} CREDITS`;
+      garageCarStats.replaceChildren();
+      [['SPEED', spec.speed], ['GRIP', spec.grip], ['WEIGHT', spec.weight]].forEach(([label, value]) => {
+        const stat = document.createElement('div'); stat.className = 'car-stat'; stat.innerHTML = `${label}<b>${value}</b>`; garageCarStats.append(stat);
+      });
+      garageCarAction.textContent = owned ? (equipped ? 'EQUIPPED' : 'EQUIP THIS CAR') : `UNLOCK · ${spec.cost} CREDITS`;
+      garageCarAction.disabled = equipped || (!owned && credits < spec.cost);
+    }
+    function updateGaragePreview() {
+      styleCar(garagePreviewCar, garagePreviewVehicle);
+      garagePreviewCar.rotation.set(0, .46, 0);
+    }
+    function cycleGarageCar(direction) {
+      const carIds = Object.keys(carCatalog), index = carIds.indexOf(garagePreviewVehicle);
+      garagePreviewVehicle = carIds[(index + direction + carIds.length) % carIds.length];
+      updateCarGarage();
+    }
+    function useGarageCar() {
+      const spec = carCatalog[garagePreviewVehicle], owned = unlockedCars.includes(garagePreviewVehicle);
+      if (!spec) return;
+      if (!owned) {
+        if (credits < spec.cost) return;
+        credits -= spec.cost; unlockedCars.push(garagePreviewVehicle);
+      }
+      selectedVehicle = garagePreviewVehicle; applyVehicle(selectedVehicle); saveGarage(); updateGarage();
+    }
+    function earnCredits(amount) {
+      credits += amount; saveGarage(); updateGarage();
+    }
+    function buyUpgrade(type) {
+      const cost = upgradeCost(type);
+      if (upgrades[type] >= 5 || credits < cost) return;
+      credits -= cost; upgrades[type] += 1; saveGarage(); updateGarage(); updateBoost();
+    }
+    function playLootOpening(reward) {
+      clearTimeout(lootOpeningTimer); lootOpening.hidden = false; lootOpening.className = 'play'; lootOpeningResult.textContent = 'OPENING...';
+      void lootOpening.offsetWidth;
+      lootOpeningTimer = setTimeout(() => { lootOpening.className = 'reveal'; lootOpeningResult.textContent = reward; }, 780);
+      setTimeout(() => { lootOpening.hidden = true; lootOpening.className = ''; }, 2650);
+    }
+    function openLootBox() {
+      if (lootBoxes <= 0) return;
+      lootBoxes -= 1;
+      const lockedCars = Object.keys(carCatalog).filter(carId => !unlockedCars.includes(carId));
+      const roll = Math.random();
+      let reward;
+      if (roll < .18 && lockedCars.length) {
+        const carId = lockedCars[Math.floor(Math.random() * lockedCars.length)]; unlockedCars.push(carId);
+        reward = `JACKPOT! ${carCatalog[carId].name.toUpperCase()} UNLOCKED!`;
+      } else if (roll < .48) {
+        const creditReward = 80 + Math.floor(Math.random() * 121); credits += creditReward;
+        reward = `CREDITS FOUND: +${creditReward}`;
+      } else {
+        const availableUpgrades = Object.keys(upgrades).filter(type => upgrades[type] < 5);
+        if (availableUpgrades.length) {
+          const type = availableUpgrades[Math.floor(Math.random() * availableUpgrades.length)]; upgrades[type] += 1;
+          reward = `${type.toUpperCase()} UPGRADE LEVEL +1!`;
+        } else { credits += 150; reward = 'MAX GARAGE BONUS: +150 CREDITS'; }
+      }
+      lootResult.textContent = reward; saveGarage(); updateGarage(); updateBoost(); playLootOpening(reward);
+    }
+    function buyShopItem(item) {
+      const prices = { box: 100, upgrade: 140, voucher: 280 }, price = prices[item];
+      if (!price || credits < price) return;
+      credits -= price;
+      if (item === 'box') { lootBoxes += 1; shopResult.textContent = 'LOOT BOX ADDED TO YOUR INVENTORY!'; }
+      if (item === 'upgrade') {
+        const options = Object.keys(upgrades).filter(type => upgrades[type] < 5);
+        if (options.length) { const type = options[Math.floor(Math.random() * options.length)]; upgrades[type] += 1; shopResult.textContent = `${type.toUpperCase()} UPGRADED!`; }
+        else { credits += 160; shopResult.textContent = 'GARAGE MAXED — +160 CREDIT REFUND!'; }
+      }
+      if (item === 'voucher') {
+        const lockedCars = Object.keys(carCatalog).filter(carId => !unlockedCars.includes(carId));
+        if (lockedCars.length) { const carId = lockedCars[Math.floor(Math.random() * lockedCars.length)]; unlockedCars.push(carId); shopResult.textContent = `${carCatalog[carId].name.toUpperCase()} UNLOCKED!`; }
+        else { lootBoxes += 2; shopResult.textContent = 'ALL CARS OWNED — 2 LOOT BOXES ADDED!'; }
+      }
+      saveGarage(); updateGarage(); updateBoost();
+    }
+    loadGarage();
+    const rumblePowers = [
+      'HAYMAKER', 'MAGNETIZER', 'PLUNGER', 'SPIKES', 'FREEZER', 'GRAPPLING HOOK',
+      'POWER HITTER', 'TORNADO', 'THE BOOT', 'SWAPPER', 'DISRUPTOR'
+    ];
+    let rumblePower = null, rumblePickupTimer = 7, ballFrozenTimer = 0, magnetTimer = 0, plungerTimer = 0;
+    let spikesTimer = 0, powerHitTimer = 0, tornadoTimer = 0, botDisruptTimer = 0;
+    let botRumbleTimer = 6, botMagnetTimer = 0, botSpikesTimer = 0, botPowerHitTimer = 0;
+    let grappleTimer = 0, impactTimer = 0, bootTimer = 0, swapTimer = 0;
+    function selectedRumbleSetting() {
+      if (gameMode === 'rumble') return 'random';
+      if (gameMode === 'classic') return gameSettings.classicRumble;
+      if (gameMode === 'mirror') return gameSettings.mirrorRumble;
+      return 'off';
+    }
+    function rumbleIsOn() {
+      const selected = selectedRumbleSetting();
+      return selected === 'random' || rumblePowers.includes(selected);
+    }
+    function chooseRumblePower() {
+      const selected = selectedRumbleSetting();
+      return selected === 'random' ? rumblePowers[Math.floor(Math.random() * rumblePowers.length)] : selected;
+    }
+    function updatePowerupUI() {
+      powerupBox.hidden = !gameStarted || !rumbleIsOn();
+      if (!rumbleIsOn()) return;
+      powerupName.textContent = rumblePower || `NEXT IN ${Math.max(1, Math.ceil(rumblePickupTimer))}`;
+    }
+    function resetRumble() {
+      rumblePower = null; rumblePickupTimer = 5;
+      ballFrozenTimer = magnetTimer = plungerTimer = spikesTimer = powerHitTimer = tornadoTimer = botDisruptTimer = 0;
+      botRumbleTimer = 6; botMagnetTimer = botSpikesTimer = botPowerHitTimer = 0;
+      grappleTimer = impactTimer = bootTimer = swapTimer = 0;
+      [magnetTether, plungerTether, hookTether, plungerHead, magnetVisual, hookVisual, bootVisual, freezeShell, tornadoVisual, powerAura, impactBurst, botDisruptRing, swapRingA, swapRingB].forEach(effect => effect.visible = false);
+      updatePowerupUI();
+    }
+    function useRumblePower() {
+      if (!gameStarted || !rumbleIsOn() || !rumblePower || kickoffTimer > 0 || goalPause > 0) return;
+      const dx = ballState.x - carState.x, dz = ballState.z - carState.z;
+      const distance = Math.max(.1, Math.hypot(dx, dz));
+      const forwardX = Math.sin(carState.angle), forwardZ = Math.cos(carState.angle);
+      if (rumblePower === 'HAYMAKER') { ballState.vx += forwardX * 26; ballState.vz += forwardZ * 26; ballState.vy += 4; impactTimer = .46; }
+      if (rumblePower === 'MAGNETIZER') magnetTimer = 4;
+      if (rumblePower === 'PLUNGER') plungerTimer = 2.8;
+      if (rumblePower === 'SPIKES') spikesTimer = 4;
+      if (rumblePower === 'FREEZER') { ballFrozenTimer = 2.2; ballState.vx = ballState.vy = ballState.vz = 0; }
+      if (rumblePower === 'GRAPPLING HOOK') { carState.vx += dx / distance * 30; carState.vz += dz / distance * 30; carState.vy += Math.max(0, ballState.y - carState.y) * 2; grappleTimer = .52; }
+      if (rumblePower === 'POWER HITTER') powerHitTimer = 5;
+      if (rumblePower === 'TORNADO') { tornadoTimer = 2.6; ballState.vy = Math.max(ballState.vy, 11); }
+      if (rumblePower === 'THE BOOT') { const bx = opponentState.x - carState.x, bz = opponentState.z - carState.z, bd = Math.max(.1, Math.hypot(bx, bz)); opponentState.vx += bx / bd * 22; opponentState.vz += bz / bd * 22; opponentState.vy = 6; bootTimer = .5; }
+      if (rumblePower === 'SWAPPER') {
+        const playerCopy = { x: carState.x, z: carState.z, y: carState.y, vx: carState.vx, vz: carState.vz, vy: carState.vy, angle: carState.angle };
+        Object.assign(carState, { x: opponentState.x, z: opponentState.z, y: opponentState.y, vx: opponentState.vx, vz: opponentState.vz, vy: opponentState.vy, angle: opponentState.angle });
+        Object.assign(opponentState, playerCopy); swapTimer = .6;
+      }
+      if (rumblePower === 'DISRUPTOR') botDisruptTimer = 3.2;
+      message.textContent = `${rumblePower}!`;
+      rumblePower = null; rumblePickupTimer = 7 + Math.random() * 3; updatePowerupUI();
+    }
+    function updateRumble(dt) {
+      if (!rumbleIsOn()) return;
+      if (!rumblePower) {
+        rumblePickupTimer -= dt;
+        if (rumblePickupTimer <= 0) rumblePower = chooseRumblePower();
+      }
+      ballFrozenTimer = Math.max(0, ballFrozenTimer - dt); magnetTimer = Math.max(0, magnetTimer - dt); plungerTimer = Math.max(0, plungerTimer - dt);
+      spikesTimer = Math.max(0, spikesTimer - dt); powerHitTimer = Math.max(0, powerHitTimer - dt); tornadoTimer = Math.max(0, tornadoTimer - dt); botDisruptTimer = Math.max(0, botDisruptTimer - dt);
+      grappleTimer = Math.max(0, grappleTimer - dt); impactTimer = Math.max(0, impactTimer - dt); bootTimer = Math.max(0, bootTimer - dt); swapTimer = Math.max(0, swapTimer - dt);
+      updatePowerupUI();
+    }
+    function triggerBotRumble() {
+      const dx = ballState.x - opponentState.x, dz = ballState.z - opponentState.z;
+      const distance = Math.max(.1, Math.hypot(dx, dz));
+      const botPower = ['HAYMAKER', 'MAGNETIZER', 'SPIKES', 'FREEZER', 'POWER HITTER', 'THE BOOT'][Math.floor(Math.random() * 6)];
+      if (botPower === 'HAYMAKER') { ballState.vx += Math.sin(opponentState.angle) * 24; ballState.vz += Math.cos(opponentState.angle) * 24; ballState.vy += 4; }
+      if (botPower === 'MAGNETIZER') botMagnetTimer = 3.6;
+      if (botPower === 'SPIKES') botSpikesTimer = 3.8;
+      if (botPower === 'FREEZER') { ballFrozenTimer = 1.8; ballState.vx = ballState.vy = ballState.vz = 0; }
+      if (botPower === 'POWER HITTER') botPowerHitTimer = 4.5;
+      if (botPower === 'THE BOOT') { const px = carState.x - opponentState.x, pz = carState.z - opponentState.z, playerDistance = Math.max(.1, Math.hypot(px, pz)); carState.vx += px / playerDistance * 20; carState.vz += pz / playerDistance * 20; carState.vy = 5.5; }
+      message.textContent = `RUMBLE BOT: ${botPower}!`;
+    }
+    function updateBotRumble(dt) {
+      botMagnetTimer = Math.max(0, botMagnetTimer - dt); botSpikesTimer = Math.max(0, botSpikesTimer - dt); botPowerHitTimer = Math.max(0, botPowerHitTimer - dt);
+      if (gameMode !== 'rumble' || kickoffTimer > 0 || goalPause > 0) return;
+      botRumbleTimer -= dt;
+      if (botRumbleTimer <= 0) { triggerBotRumble(); botRumbleTimer = 6.5 + Math.random() * 3.5; }
+    }
+    function updateRumbleVisuals() {
+      const active = rumbleIsOn();
+      const carPoint = new THREE.Vector3(carState.x, carState.y + 1.15, carState.z);
+      const ballPoint = new THREE.Vector3(ballState.x, ballState.y, ballState.z);
+      magnetTether.visible = active && magnetTimer > 0;
+      plungerTether.visible = active && plungerTimer > 0;
+      hookTether.visible = active && grappleTimer > 0;
+      if (magnetTether.visible) setTether(magnetTether, carPoint, ballPoint);
+      if (plungerTether.visible) setTether(plungerTether, carPoint, ballPoint);
+      if (hookTether.visible) setTether(hookTether, carPoint, ballPoint);
+      magnetVisual.visible = magnetTether.visible;
+      magnetVisual.position.set(carState.x, carState.y + 3.1, carState.z); magnetVisual.rotation.y += .11;
+      hookVisual.visible = hookTether.visible;
+      hookVisual.position.copy(ballPoint); hookVisual.rotation.z += .2;
+      plungerHead.visible = plungerTether.visible;
+      if (plungerHead.visible) {
+        const pullDirection = ballPoint.clone().sub(carPoint).normalize();
+        plungerHead.position.copy(ballPoint).addScaledVector(pullDirection, -ballR * .72);
+        plungerHead.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pullDirection);
+      }
+      freezeShell.visible = active && ballFrozenTimer > 0;
+      freezeShell.position.copy(ballPoint); freezeShell.rotation.y += .045;
+      tornadoVisual.visible = active && tornadoTimer > 0;
+      tornadoVisual.position.set(ballState.x, ballState.y + .65, ballState.z); tornadoVisual.rotation.y += .18;
+      powerAura.visible = active && powerHitTimer > 0;
+      powerAura.position.set(carState.x, carState.y + .12, carState.z); powerAura.rotation.z += .12;
+      impactBurst.visible = active && impactTimer > 0;
+      impactBurst.position.copy(ballPoint); impactBurst.scale.setScalar(1 + (1 - impactTimer / .46) * 3.6);
+      botDisruptRing.visible = active && botDisruptTimer > 0;
+      botDisruptRing.position.set(opponentState.x, opponentState.y + .22, opponentState.z); botDisruptRing.rotation.z += .16;
+      bootVisual.visible = active && bootTimer > 0;
+      bootVisual.position.set(opponentState.x, opponentState.y + 3.2, opponentState.z); bootVisual.rotation.y += .22;
+      swapRingA.visible = swapRingB.visible = active && swapTimer > 0;
+      swapRingA.position.set(carState.x, carState.y + .14, carState.z); swapRingB.position.set(opponentState.x, opponentState.y + .14, opponentState.z);
+    }
+    renderLeaderboard(); updateRankDisplays(); updateGarage();
     addEventListener('keydown', e => {
       const k = e.key.toLowerCase();
       if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
+      if (!settingsModal.hidden) { if (k === 'escape') settingsModal.hidden = true; return; }
       if (!gameStarted && (k === 'enter' || k === ' ')) { startFromHome(); return; }
       keys.add(k);
       if (gameStarted && k === 'r') resetRound();
-      if (gameStarted && k === 'j' && carState.grounded) { carState.vy = 8.4; carState.grounded = false; }
+      if (gameStarted && k === 'j' && !e.repeat) {
+        if (carState.grounded) { carState.vy = 8.4; carState.grounded = false; carState.jumpCount = 1; }
+        else if (carState.jumpCount === 1 && !carState.wallSide) { carState.vy = Math.max(carState.vy, 5.8); carState.jumpCount = 2; carState.flipTimer = .62; carState.vx += Math.sin(carState.angle) * 11.5; carState.vz += Math.cos(carState.angle) * 11.5; message.textContent = 'FORWARD DODGE!'; }
+      }
+      if (gameStarted && gameMode === 'local' && k === '/' && opponentState.grounded) { opponentState.vy = 8.4; opponentState.grounded = false; }
+      if (gameStarted && k === 'e' && !e.repeat) useRumblePower();
     });
     addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
     function updateTimer() {
@@ -361,11 +1316,98 @@
     }
     function updateBoost() {
       const shown = Math.ceil(boost);
-      boostValue.textContent = shown;
-      boostFill.style.width = `${shown}%`;
+      boostValue.textContent = `${shown}/${maxBoost()}`;
+      boostFill.style.width = `${shown / maxBoost() * 100}%`;
+    }
+    function updateOpponentBoost() {
+      const shown = Math.ceil(opponentBoost);
+      orangeBoostValue.textContent = shown;
+      orangeBoostFill.style.width = `${shown}%`;
     }
     function updateSpeed() {
       speedValue.textContent = Math.round(Math.hypot(carState.vx, carState.vz) * 7.2);
+    }
+    function updateWallRide() {
+      const riding = carState.wallSide !== 0;
+      wallRide.classList.toggle('active', riding);
+      wallRide.firstChild.textContent = riding ? `WALL RIDE  ${Math.round(carState.y * 10) / 10}m` : 'WALL RIDE READY';
+      wallFill.style.width = riding ? `${Math.min(100, carState.y / 4.2 * 100)}%` : '0%';
+    }
+    function updateModeIndicator() {
+      modeIndicator.hidden = !gameStarted || gameMode === 'classic';
+      modeIndicator.textContent = gameMode === 'mirror' ? 'MIRROR BOT MODE' : gameMode === 'rumble' ? 'RUMBLE MODE' : 'LOCAL 2 PLAYER';
+      splitDivider.hidden = !gameStarted || gameMode !== 'local';
+      updatePowerupUI();
+    }
+    function startKickoff() {
+      kickoffTimer = 3.1;
+      kickoff.querySelector('span').textContent = '3';
+      kickoff.classList.add('show');
+    }
+    function updateKickoff(dt) {
+      if (kickoffTimer <= -.55) { kickoff.classList.remove('show'); return false; }
+      kickoffTimer -= dt;
+      const next = kickoffTimer > 2 ? '3' : kickoffTimer > 1 ? '2' : kickoffTimer > 0 ? '1' : 'GO!';
+      kickoff.querySelector('span').textContent = next;
+      return true;
+    }
+    function addBoostTrail() {
+      const material = new THREE.MeshBasicMaterial({ color: '#ffb52e', transparent: true, opacity: .9 });
+      const spark = new THREE.Mesh(boostTrailGeometry, material);
+      const behindX = carState.x - Math.sin(carState.angle) * 2.5;
+      const behindZ = carState.z - Math.cos(carState.angle) * 2.5;
+      spark.position.set(behindX + (Math.random() - .5) * .36, carState.y + .75, behindZ + (Math.random() - .5) * .36);
+      scene.add(spark);
+      boostTrail.push({ spark, life: .36 + Math.random() * .16 });
+    }
+    function updateBoostTrail(dt) {
+      for (let i = boostTrail.length - 1; i >= 0; i--) {
+        const particle = boostTrail[i]; particle.life -= dt;
+        particle.spark.scale.multiplyScalar(1.025); particle.spark.material.opacity = Math.max(0, particle.life * 2.4);
+        if (particle.life <= 0) { scene.remove(particle.spark); particle.spark.material.dispose(); boostTrail.splice(i, 1); }
+      }
+    }
+    function celebrateGoal(team) {
+      const pieces = team === 'blue' ? ['#4ca8ff', '#d9f4ff', '#ffda5b', '#a970ff'] : ['#ff932f', '#fff0d1', '#ffdb4f', '#ff5e93'];
+      const name = team === 'blue'
+        ? `${playerUsername.toUpperCase()} • ${rankFor(pointsFor(playerUsername))}`
+        : gameMode === 'local' ? `${opponentUsername.toUpperCase()} • ${rankFor(pointsFor(opponentUsername))}`
+        : gameMode === 'mirror' ? 'MIRROR BOT • EXACT SYNC' : 'NOVA BOT • CHALLENGER';
+      const speed = Math.round(Math.hypot(ballState.vx, ballState.vz) * 7.2);
+      goalCelebration.querySelector('b').textContent = 'GOAL!';
+      goalCelebration.querySelector('small').textContent = `${speed} KPH`;
+      goalCelebration.querySelector('em').textContent = name;
+      goalCelebration.className = `show ${selectedCelebration} ${team}`;
+      clearTimeout(celebrationTimer);
+      celebrationTimer = setTimeout(() => { goalCelebration.className = ''; }, 1850);
+      goalShake = .58; crowdCheer = 2.1;
+      for (let i = 0; i < 150; i++) {
+        const material = new THREE.MeshBasicMaterial({ color: pieces[i % pieces.length], transparent: true, opacity: .95 });
+        const piece = new THREE.Mesh(confettiGeometry, material);
+        const angle = Math.random() * Math.PI * 2, radius = 1 + Math.random() * 8;
+        piece.position.set(ballState.x + Math.cos(angle) * radius, ballState.y + Math.random() * 4, ballState.z + Math.sin(angle) * radius);
+        piece.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+        scene.add(piece);
+        confetti.push({ piece, centerX: ballState.x, centerZ: ballState.z, angle, radius, height: ballState.y + Math.random() * 4, vy: 1 + Math.random() * 5, spin: 3 + Math.random() * 8, radial: .8 + Math.random() * 2.2, life: 1.5 + Math.random() * .8 });
+      }
+    }
+    function updateConfetti(dt) {
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const particle = confetti[i]; particle.life -= dt;
+        particle.angle += particle.spin * dt; particle.radius += particle.radial * dt; particle.vy -= 7 * dt; particle.height += particle.vy * dt;
+        particle.piece.position.set(particle.centerX + Math.cos(particle.angle) * particle.radius, particle.height, particle.centerZ + Math.sin(particle.angle) * particle.radius);
+        particle.piece.rotation.x += particle.spin * dt; particle.piece.rotation.z += particle.spin * .7 * dt;
+        particle.piece.material.opacity = Math.min(1, particle.life * 1.1);
+        if (particle.life <= 0 || particle.piece.position.y < -.2) { scene.remove(particle.piece); particle.piece.material.dispose(); confetti.splice(i, 1); }
+      }
+    }
+    function updateFans(dt) {
+      crowdCheer = Math.max(0, crowdCheer - dt);
+      const time = performance.now() * .007, energy = crowdCheer > 0 ? .34 : .045;
+      for (const spectator of fans) {
+        spectator.fan.position.y = spectator.baseY + Math.abs(Math.sin(time + spectator.phase)) * energy;
+        spectator.fan.rotation.z = Math.sin(time * 1.4 + spectator.phase) * energy;
+      }
     }
     function startMatch(minutes) {
       matchLength = minutes * 60;
@@ -373,9 +1415,11 @@
       matchOver = false;
       blue = 0; orange = 0;
       scoreBlue.textContent = blue; scoreOrange.textContent = orange;
-      message.textContent = `${minutes}-minute match started!`;
+      const modeName = gameMode === 'mirror' ? 'Mirror Bot' : gameMode === 'local' ? '2 Player Local' : gameMode === 'rumble' ? 'Rumble' : gameMode === 'twovtwo' ? '2v2 Bots' : gameMode === 'threevthree' ? '3v3 Bots' : 'Classic Bot';
+      message.textContent = `${minutes}-minute ${modeName} match started!`;
       timerButtons.forEach(button => button.classList.toggle('active', Number(button.dataset.minutes) === minutes));
-      updateTimer(); resetRound();
+      if (rumbleIsOn()) resetRumble();
+      updateTimer(); resetRound(); startKickoff();
     }
     function startFromHome() {
       gameStarted = true;
@@ -383,6 +1427,7 @@
       startMatch(selectedMinutes);
       homeScreen.classList.add('hidden');
       homeButton.hidden = true;
+      updateModeIndicator();
     }
     function endMatch() {
       matchOver = true;
@@ -390,7 +1435,13 @@
       opponentState.vx = opponentState.vz = opponentState.vy = 0;
       ballState.vx = ballState.vy = ballState.vz = 0;
       const result = blue === orange ? 'It’s a draw!' : blue > orange ? 'Blue wins!' : 'Orange wins!';
-      message.textContent = `Time’s up — ${result} Choose a match length to play again.`;
+      const matchCredits = blue > orange ? 100 : blue === orange ? 55 : 30;
+      const boxesEarned = blue > orange ? 2 : 1;
+      lootBoxes += boxesEarned;
+      earnCredits(matchCredits);
+      saveGarage(); updateGarage();
+      recordRankedMatch();
+      message.textContent = `Time’s up — ${result} +${matchCredits} credits and +${boxesEarned} loot box!`;
       homeButton.hidden = false;
     }
     timerButtons.forEach(button => button.addEventListener('click', () => startMatch(Number(button.dataset.minutes))));
@@ -398,14 +1449,74 @@
       selectedMinutes = Number(button.dataset.homeMinutes);
       homeTimeButtons.forEach(option => option.classList.toggle('active', option === button));
     }));
+    gameModeButtons.forEach(button => button.addEventListener('click', () => {
+      gameMode = button.dataset.gameMode;
+      gameModeButtons.forEach(option => option.classList.toggle('active', option === button));
+      secondPlayerFields.hidden = gameMode !== 'local';
+      orangeBoostBox.hidden = gameMode !== 'local';
+      if (gameMode === 'mirror') {
+        drawNameplate(opponentNameplate, 'MIRROR BOT', 'EXACT SYNC', '#c487ff');
+        modeDescription.textContent = 'Playable mirror: it copies your car across midfield while the ball stays free for goals and Rumble power-ups.';
+      } else if (gameMode === 'local') {
+        drawNameplate(opponentNameplate, opponentUsername.toUpperCase(), rankFor(pointsFor(opponentUsername)), '#ffad55');
+        modeDescription.textContent = 'Two people play on this computer. Player 2 uses arrow keys, . for boost, and / to jump.';
+      } else if (gameMode === 'rumble') {
+        drawNameplate(opponentNameplate, 'RUMBLE BOT', 'CHAOS READY', '#ffad55');
+        modeDescription.textContent = 'Random Rumble items appear for both players. Press E to use yours — Rumble Bot now fights back with its own powers.';
+      } else if (gameMode === 'twovtwo') {
+        drawNameplate(opponentNameplate, 'ORANGE TEAM', '2V2 BOTS', '#ffad55');
+        modeDescription.textContent = 'You and one blue teammate face two orange bots. Teammates chase, boost, and hit the ball.';
+      } else if (gameMode === 'threevthree') {
+        drawNameplate(opponentNameplate, 'ORANGE TEAM', '3V3 BOTS', '#ffad55');
+        modeDescription.textContent = 'You and two blue teammates face three orange bots in a crowded team match.';
+      } else {
+        drawNameplate(opponentNameplate, 'NOVA BOT', 'CHALLENGER', '#ffad55');
+        modeDescription.textContent = 'Classic Bot chases the ball and tries to score.';
+      }
+      updateTeamBotVisibility();
+      updateOpponentLook();
+    }));
+    usernameInput.addEventListener('input', () => {
+      const typedName = cleanUsername(usernameInput.value, '');
+      if (!typedName) return;
+      playerUsername = typedName;
+      try { localStorage.setItem(usernameStorageKey, playerUsername); } catch { /* Name stays for this open game. */ }
+      updateRankDisplays(); profileStatus.textContent = 'Enter the profile password, then press SAVE / LOAD PROFILE.';
+    });
+    usernameInput.addEventListener('blur', () => {
+      if (!cleanUsername(usernameInput.value, '')) usernameInput.value = playerUsername;
+    });
+    profileButton.addEventListener('click', openLocalProfile);
+    opponentInput.addEventListener('input', () => {
+      opponentUsername = opponentInput.value.replace(/[^a-z0-9 _-]/gi, '').trim().slice(0, 12) || 'PLAYER 2';
+      updateRankDisplays();
+    });
     vehicleButtons.forEach(button => button.addEventListener('click', () => {
       applyVehicle(button.dataset.vehicle);
       vehicleButtons.forEach(option => option.classList.toggle('active', option === button));
     }));
+    garageCarPrev.addEventListener('click', () => cycleGarageCar(-1));
+    garageCarNext.addEventListener('click', () => cycleGarageCar(1));
+    garageCarAction.addEventListener('click', useGarageCar);
+    garageButton.addEventListener('click', () => { garageScreen.hidden = false; updateCarGarage(); });
+    closeGarage.addEventListener('click', () => { garageScreen.hidden = true; });
     ballStyleButtons.forEach(button => button.addEventListener('click', () => {
       applyBallStyle(button.dataset.ballStyle);
       ballStyleButtons.forEach(option => option.classList.toggle('active', option === button));
     }));
+    upgradeButtons.forEach(button => button.addEventListener('click', () => buyUpgrade(button.dataset.upgrade)));
+    mapButtons.forEach(button => button.addEventListener('click', () => applyMap(button.dataset.map)));
+    celebrationButtons.forEach(button => button.addEventListener('click', () => { selectedCelebration = button.dataset.celebration; saveGarage(); updateGarage(); }));
+    openLootButton.addEventListener('click', openLootBox);
+    shopButton.addEventListener('click', () => { shopScreen.hidden = false; shopResult.textContent = 'Spend credits earned in matches.'; updateGarage(); });
+    closeShop.addEventListener('click', () => { shopScreen.hidden = true; });
+    shopItems.forEach(button => button.addEventListener('click', () => buyShopItem(button.dataset.shopItem)));
+    settingsButton.addEventListener('click', () => { settingsModal.hidden = false; updateSettingsButtons(); });
+    closeSettings.addEventListener('click', () => { settingsModal.hidden = true; });
+    graphicsButtons.forEach(button => button.addEventListener('click', () => { gameSettings.graphics = button.dataset.graphics; applySettings(); }));
+    shakeButtons.forEach(button => button.addEventListener('click', () => { gameSettings.cameraShake = button.dataset.shake === 'on'; applySettings(); }));
+    classicRumbleSelect.addEventListener('change', () => { gameSettings.classicRumble = classicRumbleSelect.value; applySettings(); });
+    mirrorRumbleSelect.addEventListener('change', () => { gameSettings.mirrorRumble = mirrorRumbleSelect.value; applySettings(); });
     playButton.addEventListener('click', startFromHome);
     homeButton.addEventListener('click', () => {
       gameStarted = false; matchOver = false; keys.clear();
@@ -413,31 +1524,126 @@
       timeLeft = selectedMinutes * 60; updateTimer(); resetRound();
       message.textContent = 'Drive the blue car and score against the orange opponent!';
       homeScreen.classList.remove('hidden'); homeButton.hidden = true;
+      updateModeIndicator();
     });
     function resetRound() {
-      Object.assign(carState, { x: -18, z: 0, y: 0, vx: 0, vz: 0, angle: Math.PI / 2, vy: 0, grounded: true });
-      Object.assign(opponentState, { x: 18, z: 0, y: 0, vx: 0, vz: 0, angle: -Math.PI / 2, vy: 0, grounded: true });
+      Object.assign(carState, { x: -31, z: 0, y: 0, vx: 0, vz: 0, angle: Math.PI / 2, vy: 0, grounded: true, wallSide: 0, wallTimer: 0, jumpCount: 0, flipTimer: 0 });
+      Object.assign(opponentState, { x: 31, z: 0, y: 0, vx: 0, vz: 0, angle: -Math.PI / 2, vy: 0, grounded: true, wallSide: 0, wallTimer: 0 });
       Object.assign(ballState, { x: 0, y: ballR, z: 0, vx: 0, vy: 0, vz: 0 });
-      boost = 100; updateBoost();
+      resetTeamBots();
+      boost = maxBoost(); opponentBoost = 100; opponentBoosting = false; updateBoost(); updateOpponentBoost();
       ballVisual.rotation.set(0, 0, 0); updateSpeed();
+      updateWallRide();
       goalPause = 0;
     }
     function limitXZ(body, max) { const v = Math.hypot(body.vx, body.vz); if (v > max) { body.vx *= max / v; body.vz *= max / v; } }
+    function updateLocalOpponent(dt) {
+      const forward = keys.has('arrowup'), backward = keys.has('arrowdown');
+      const left = keys.has('arrowleft'), right = keys.has('arrowright');
+      const speed = Math.hypot(opponentState.vx, opponentState.vz);
+      if (left) opponentState.angle += (1.65 + Math.min(speed / 24, 1)) * dt;
+      if (right) opponentState.angle -= (1.65 + Math.min(speed / 24, 1)) * dt;
+      opponentBoosting = keys.has('.') && forward && opponentBoost > 0;
+      const thrust = opponentBoosting ? 29 : 18;
+      const input = forward ? 1 : backward ? -.65 : 0;
+      opponentState.vx += Math.sin(opponentState.angle) * thrust * input * dt;
+      opponentState.vz += Math.cos(opponentState.angle) * thrust * input * dt;
+      const forwardX = Math.sin(opponentState.angle), forwardZ = Math.cos(opponentState.angle);
+      const sidewaysX = -forwardZ, sidewaysZ = forwardX;
+      const forwardVelocity = opponentState.vx * forwardX + opponentState.vz * forwardZ;
+      const sidewaysVelocity = (opponentState.vx * sidewaysX + opponentState.vz * sidewaysZ) * Math.pow(.965, dt * 60);
+      const friction = Math.pow(.991, dt * 60);
+      opponentState.vx = forwardVelocity * friction * forwardX + sidewaysVelocity * sidewaysX;
+      opponentState.vz = forwardVelocity * friction * forwardZ + sidewaysVelocity * sidewaysZ;
+      limitXZ(opponentState, opponentBoosting ? 29 : 21);
+      opponentState.x += opponentState.vx * dt; opponentState.z += opponentState.vz * dt;
+      if (opponentBoosting) { opponentBoost = Math.max(0, opponentBoost - 29 * dt); updateOpponentBoost(); }
+      opponentState.vy -= 22 * dt; opponentState.y += opponentState.vy * dt;
+      if (opponentState.y <= 0) { opponentState.y = 0; opponentState.vy = 0; opponentState.grounded = true; }
+      if (opponentState.z < -D/2 + 1.7 || opponentState.z > D/2 - 1.7) { opponentState.z = THREE.MathUtils.clamp(opponentState.z, -D/2 + 1.7, D/2 - 1.7); opponentState.vz *= -.45; }
+      if (opponentState.x < -W/2 + 1.7 || opponentState.x > W/2 - 1.7) { opponentState.x = THREE.MathUtils.clamp(opponentState.x, -W/2 + 1.7, W/2 - 1.7); opponentState.vx *= -.45; }
+    }
+    function updateBotWallRide(dt, wantsWallRide) {
+      const rampStart = D / 2 - arenaRampRadius, sideLimit = rampStart + .55, rideWallZ = D / 2 - .72;
+      let onCurvedRamp = false;
+      if (!opponentState.wallSide && Math.abs(opponentState.z) > rampStart) {
+        const side = Math.sign(opponentState.z) || 1;
+        const curveAmount = THREE.MathUtils.clamp((Math.abs(opponentState.z) - rampStart) / arenaRampRadius, 0, 1);
+        if (wantsWallRide && Math.abs(opponentState.vz) > 3) {
+          const curveHeight = arenaRampRadius * (1 - Math.sqrt(1 - curveAmount * curveAmount));
+          opponentState.y = curveHeight; opponentState.vy = 0; opponentState.grounded = true; onCurvedRamp = true;
+          if (curveAmount > .86) {
+            opponentState.wallSide = side; opponentState.wallTimer = .68; opponentState.z = side * rideWallZ;
+            opponentState.vy = Math.max(3.6, Math.abs(opponentState.vz) * .17); opponentState.vz *= .15; opponentState.grounded = false; onCurvedRamp = false;
+          }
+        } else { opponentState.z = side * rampStart; opponentState.vz *= -.45; }
+      }
+      if (opponentState.wallSide) {
+        opponentState.wallTimer -= dt;
+        if (wantsWallRide) opponentState.wallTimer = .68;
+        opponentState.vy += opponentBoosting ? 12 * dt : 5.5 * dt;
+        opponentState.vy -= 8 * dt; opponentState.y += opponentState.vy * dt;
+        opponentState.z = opponentState.wallSide * rideWallZ;
+        if (opponentState.y <= 0 || opponentState.wallTimer <= 0) {
+          const side = opponentState.wallSide;
+          opponentState.y = 0; opponentState.vy = 0; opponentState.z = side * sideLimit; opponentState.wallSide = 0; opponentState.grounded = true;
+        }
+      } else if (!onCurvedRamp) {
+        opponentState.y = 0; opponentState.vy = 0; opponentState.grounded = true;
+      }
+    }
+    function resetTeamBots() {
+      const count = teamBotCount();
+      teamBots.forEach(bot => {
+        const isBlue = bot.team === 'blue', lane = bot.slot === 0 ? -12 : 12;
+        Object.assign(bot.state, { x: isBlue ? -25 : 25, z: lane, y: 0, vx: 0, vz: 0, angle: isBlue ? Math.PI / 2 : -Math.PI / 2 });
+        bot.boosting = false; bot.car.visible = bot.slot < count;
+      });
+    }
+    function updateTeamBot(bot, dt) {
+      const state = bot.state, isBlue = bot.team === 'blue';
+      const lane = bot.slot === 0 ? -5.5 : 5.5;
+      const defenderOffset = bot.slot === 1 ? (isBlue ? -11 : 11) : 0;
+      const targetX = THREE.MathUtils.clamp(ballState.x + defenderOffset, -W / 2 + 3, W / 2 - 3);
+      const targetZ = THREE.MathUtils.clamp(ballState.z * .7 + lane * .28, -D / 2 + 2, D / 2 - 2);
+      const toX = targetX - state.x, toZ = targetZ - state.z, distance = Math.hypot(toX, toZ);
+      const desiredAngle = Math.atan2(toX, toZ);
+      const turn = Math.atan2(Math.sin(desiredAngle - state.angle), Math.cos(desiredAngle - state.angle));
+      state.angle += THREE.MathUtils.clamp(turn, -2.35 * dt, 2.35 * dt);
+      const facing = Math.sin(state.angle) * toX + Math.cos(state.angle) * toZ;
+      bot.boosting = facing > 2 && distance > 13;
+      if (facing > -1) {
+        const thrust = bot.boosting ? 24 : 14.5;
+        state.vx += Math.sin(state.angle) * thrust * dt; state.vz += Math.cos(state.angle) * thrust * dt;
+      }
+      state.vx *= Math.pow(.986, dt * 60); state.vz *= Math.pow(.986, dt * 60);
+      limitXZ(state, bot.boosting ? 25 : 18);
+      state.x += state.vx * dt; state.z += state.vz * dt;
+      state.x = THREE.MathUtils.clamp(state.x, -W / 2 + 1.7, W / 2 - 1.7);
+      state.z = THREE.MathUtils.clamp(state.z, -D / 2 + 1.7, D / 2 - 1.7);
+      bot.car.position.set(state.x, 0, state.z); bot.car.rotation.set(0, state.angle, 0); bot.car.userData.flame.visible = bot.boosting;
+    }
     function update(dt) {
       if (!gameStarted || matchOver) return;
       timeLeft -= dt;
       if (timeLeft <= 0) { timeLeft = 0; updateTimer(); endMatch(); return; }
       updateTimer();
-      if (goalPause > 0) { goalPause -= dt; if (goalPause <= 0) resetRound(); return; }
-      const forward = keys.has('w') || keys.has('arrowup');
-      const backward = keys.has('s') || keys.has('arrowdown');
-      const left = keys.has('a') || keys.has('arrowleft');
-      const right = keys.has('d') || keys.has('arrowright');
+      if (goalPause > 0) { goalPause -= dt; if (goalPause <= 0) { resetRound(); startKickoff(); } return; }
+      if (updateKickoff(dt)) return;
+      updateRumble(dt); updateBotRumble(dt);
+      carState.flipTimer = Math.max(0, carState.flipTimer - dt);
+      const extraBots = activeTeamBots();
+      const forward = keys.has('w') || (gameMode !== 'local' && keys.has('arrowup'));
+      const backward = keys.has('s') || (gameMode !== 'local' && keys.has('arrowdown'));
+      const left = keys.has('a') || (gameMode !== 'local' && keys.has('arrowleft'));
+      const right = keys.has('d') || (gameMode !== 'local' && keys.has('arrowright'));
       const speed = Math.hypot(carState.vx, carState.vz);
-      if (left) carState.angle += (1.65 + Math.min(speed / 24, 1.0)) * dt;
-      if (right) carState.angle -= (1.65 + Math.min(speed / 24, 1.0)) * dt;
+      const carSpec = carCatalog[selectedVehicle] || carCatalog.racer;
+      const handling = upgrades.grip * .13 + (carSpec.grip - carCatalog.racer.grip) * .022;
+      if (left) carState.angle += (1.65 + handling + Math.min(speed / 24, 1.0)) * dt;
+      if (right) carState.angle -= (1.65 + handling + Math.min(speed / 24, 1.0)) * dt;
       const boosting = keys.has(' ') && forward && boost > 0;
-      const thrust = boosting ? 29 : 18;
+      const thrust = (boosting ? 29 : 18) + upgrades.engine * 1.6 + (carSpec.speed - carCatalog.racer.speed) * .08;
       const input = forward ? 1 : backward ? -.65 : 0;
       carState.vx += Math.sin(carState.angle) * thrust * input * dt;
       carState.vz += Math.cos(carState.angle) * thrust * input * dt;
@@ -445,19 +1651,57 @@
       const forwardX = Math.sin(carState.angle), forwardZ = Math.cos(carState.angle);
       const sidewaysX = -forwardZ, sidewaysZ = forwardX;
       const forwardVelocity = carState.vx * forwardX + carState.vz * forwardZ;
-      const sidewaysVelocity = (carState.vx * sidewaysX + carState.vz * sidewaysZ) * Math.pow(.965, dt * 60);
+      const sidewaysVelocity = (carState.vx * sidewaysX + carState.vz * sidewaysZ) * Math.pow(.965 - upgrades.grip * .004, dt * 60);
       const friction = Math.pow(.991, dt * 60);
       carState.vx = (forwardVelocity * friction) * forwardX + sidewaysVelocity * sidewaysX;
       carState.vz = (forwardVelocity * friction) * forwardZ + sidewaysVelocity * sidewaysZ;
-      limitXZ(carState, boosting ? 29 : 21);
+      limitXZ(carState, (boosting ? 29 : 21) + upgrades.engine * 2 + (carSpec.speed - carCatalog.racer.speed) * .16);
       carState.x += carState.vx * dt; carState.z += carState.vz * dt;
-      if (boosting) { boost = Math.max(0, boost - 29 * dt); updateBoost(); }
+      if (boosting) {
+        boost = Math.max(0, boost - 29 * dt); updateBoost();
+        trailTimer -= dt;
+        if (trailTimer <= 0) { addBoostTrail(); trailTimer = .035; }
+      }
       updateSpeed();
-      carState.vy -= 22 * dt; carState.y += carState.vy * dt;
-      if (carState.y <= 0) { carState.y = 0; carState.vy = 0; carState.grounded = true; }
-      // Arena side boundaries; the end walls have goal openings.
-      if (carState.z < -D/2 + 1.7 || carState.z > D/2 - 1.7) { carState.z = THREE.MathUtils.clamp(carState.z, -D/2 + 1.7, D/2 - 1.7); carState.vz *= -.45; }
+      // Carry enough speed into the curved quarter-pipe to climb and ride the long-side wall.
+      const rampStart = D / 2 - arenaRampRadius, sideLimit = rampStart + .55, rideWallZ = D / 2 - .72;
+      let onCurvedRamp = false;
+      if (!carState.wallSide && Math.abs(carState.z) > rampStart) {
+        const side = Math.sign(carState.z);
+        const curveAmount = THREE.MathUtils.clamp((Math.abs(carState.z) - rampStart) / arenaRampRadius, 0, 1);
+        if (Math.abs(carState.vz) > 3 && forward) {
+          const curveHeight = arenaRampRadius * (1 - Math.sqrt(1 - curveAmount * curveAmount));
+          carState.y = curveHeight; carState.vy = 0; carState.grounded = true; onCurvedRamp = true;
+          if (curveAmount > .86) {
+            carState.wallSide = side; carState.wallTimer = .72; carState.z = side * rideWallZ;
+            carState.vy = Math.max(3.8, Math.abs(carState.vz) * .18); carState.vz *= .16; carState.grounded = false; onCurvedRamp = false;
+          }
+        } else { carState.z = side * rampStart; carState.vz *= -.45; }
+      }
+      if (carState.wallSide) {
+        const steeringAway = carState.wallSide * Math.cos(carState.angle) < -.26 && forward;
+        if ((forward || boosting) && !steeringAway) carState.wallTimer = .72;
+        carState.wallTimer -= dt;
+        if (forward && !steeringAway) carState.vy += 6.8 * dt;
+        if (boosting) carState.vy += 14 * dt;
+        carState.vy -= 8 * dt; carState.y += carState.vy * dt;
+        if (carState.y > 4.2) { carState.y = 4.2; carState.vy = Math.min(0, carState.vy); }
+        carState.z = carState.wallSide * rideWallZ;
+        if (carState.y <= 0) {
+          carState.y = 0; carState.vy = 0; carState.z = carState.wallSide * sideLimit;
+          carState.wallSide = 0; carState.grounded = true; carState.jumpCount = 0;
+        } else if (carState.wallTimer <= 0) {
+          const departingSide = carState.wallSide;
+          carState.wallSide = 0; carState.z = departingSide * (sideLimit - .25); carState.vz = -departingSide * 2.7;
+          carState.grounded = false;
+        }
+      } else if (!onCurvedRamp) {
+        carState.vy -= 22 * dt; carState.y += carState.vy * dt;
+        if (carState.y <= 0) { carState.y = 0; carState.vy = 0; carState.grounded = true; carState.jumpCount = 0; }
+      }
+      // The end walls keep cars inside the playable field.
       if (carState.x < -W/2 + 1.7 || carState.x > W/2 - 1.7) { carState.x = THREE.MathUtils.clamp(carState.x, -W/2 + 1.7, W/2 - 1.7); carState.vx *= -.45; }
+      updateWallRide();
       for (const pad of boostPads) {
         if (pad.cooldown > 0) {
           pad.cooldown -= dt;
@@ -466,79 +1710,224 @@
         }
         pad.group.rotation.y += dt * 1.8;
         if (Math.hypot(carState.x - pad.x, carState.z - pad.z) < 2.25) {
-          boost = Math.min(100, boost + pad.amount); updateBoost();
+          boost = Math.min(maxBoost(), boost + pad.amount); updateBoost();
+          pad.cooldown = pad.respawn; pad.group.visible = false; pad.light.visible = false;
+        } else if ((gameMode === 'local' || gameMode === 'classic' || gameMode === 'rumble') && Math.hypot(opponentState.x - pad.x, opponentState.z - pad.z) < 2.25) {
+          opponentBoost = Math.min(100, opponentBoost + pad.amount); updateOpponentBoost();
           pad.cooldown = pad.respawn; pad.group.visible = false; pad.light.visible = false;
         }
       }
 
-      // The orange car steers toward the ball. It is a little slower than the player.
-      const targetX = ballState.x - 0.7;
-      const targetZ = THREE.MathUtils.clamp(ballState.z * .82, -D/2 + 2, D/2 - 2);
-      const toX = targetX - opponentState.x, toZ = targetZ - opponentState.z;
-      const desiredAngle = Math.atan2(toX, toZ);
-      const turn = Math.atan2(Math.sin(desiredAngle - opponentState.angle), Math.cos(desiredAngle - opponentState.angle));
-      opponentState.angle += THREE.MathUtils.clamp(turn, -2.15 * dt, 2.15 * dt);
-      const facing = Math.sin(opponentState.angle) * toX + Math.cos(opponentState.angle) * toZ;
-      if (facing > -1) {
-        opponentState.vx += Math.sin(opponentState.angle) * 15.5 * dt;
-        opponentState.vz += Math.cos(opponentState.angle) * 15.5 * dt;
+      if (gameMode === 'mirror') {
+        // 1v1 Mirror Bot reflects the player's complete state through midfield.
+        // Our X axis is the goal-to-goal axis, so only X (and its velocity) flips.
+        opponentState.x = -carState.x; opponentState.z = carState.z; opponentState.y = carState.y;
+        opponentState.vx = -carState.vx; opponentState.vz = carState.vz; opponentState.vy = carState.vy;
+        opponentState.angle = -carState.angle;
+        opponentState.grounded = carState.grounded;
+        opponentState.wallSide = carState.wallSide; opponentState.wallTimer = carState.wallTimer;
+      } else if (gameMode === 'local') {
+        updateLocalOpponent(dt);
+      } else {
+        // Nova and Rumble Bot use boost, grab pads, and climb the curved side ramps when the ball is up there.
+        const targetX = ballState.x - 0.7;
+        const ballNearSideWall = Math.abs(ballState.z) > D / 2 - 7;
+        const targetZ = ballNearSideWall ? Math.sign(ballState.z) * (D / 2 - .25) : THREE.MathUtils.clamp(ballState.z * .82, -D/2 + 2, D/2 - 2);
+        const toX = targetX - opponentState.x, toZ = targetZ - opponentState.z;
+        const botDistance = Math.hypot(toX, toZ);
+        const wantsWallRide = ballNearSideWall && Math.abs(toX) < 24;
+        const desiredAngle = Math.atan2(toX, toZ);
+        const turn = Math.atan2(Math.sin(desiredAngle - opponentState.angle), Math.cos(desiredAngle - opponentState.angle));
+        opponentState.angle += botDisruptTimer > 0 ? Math.sin(performance.now() * .018) * 4.5 * dt : THREE.MathUtils.clamp(turn, -2.15 * dt, 2.15 * dt);
+        const facing = Math.sin(opponentState.angle) * toX + Math.cos(opponentState.angle) * toZ;
+        opponentBoosting = botDisruptTimer <= 0 && opponentBoost > 0 && facing > 2.5 && (botDistance > 10 || wantsWallRide);
+        if (facing > -1) {
+          const botThrust = opponentBoosting ? 28 : 15.5;
+          opponentState.vx += Math.sin(opponentState.angle) * botThrust * dt;
+          opponentState.vz += Math.cos(opponentState.angle) * botThrust * dt;
+        }
+        const opponentFriction = Math.pow(.985, dt * 60);
+        opponentState.vx *= opponentFriction; opponentState.vz *= opponentFriction;
+        limitXZ(opponentState, opponentBoosting ? 28 : 17.5);
+        opponentState.x += opponentState.vx * dt; opponentState.z += opponentState.vz * dt;
+        if (opponentBoosting) { opponentBoost = Math.max(0, opponentBoost - 25 * dt); updateOpponentBoost(); }
+        updateBotWallRide(dt, wantsWallRide);
+        if (!opponentState.wallSide && (opponentState.z < -D/2 + 1.7 || opponentState.z > D/2 - 1.7)) { opponentState.z = THREE.MathUtils.clamp(opponentState.z, -D/2 + 1.7, D/2 - 1.7); opponentState.vz *= -.45; }
+        if (opponentState.x < -W/2 + 1.7 || opponentState.x > W/2 - 1.7) { opponentState.x = THREE.MathUtils.clamp(opponentState.x, -W/2 + 1.7, W/2 - 1.7); opponentState.vx *= -.45; }
       }
-      const opponentFriction = Math.pow(.985, dt * 60);
-      opponentState.vx *= opponentFriction; opponentState.vz *= opponentFriction;
-      limitXZ(opponentState, 17.5);
-      opponentState.x += opponentState.vx * dt; opponentState.z += opponentState.vz * dt;
-      if (opponentState.z < -D/2 + 1.7 || opponentState.z > D/2 - 1.7) { opponentState.z = THREE.MathUtils.clamp(opponentState.z, -D/2 + 1.7, D/2 - 1.7); opponentState.vz *= -.45; }
-      if (opponentState.x < -W/2 + 1.7 || opponentState.x > W/2 - 1.7) { opponentState.x = THREE.MathUtils.clamp(opponentState.x, -W/2 + 1.7, W/2 - 1.7); opponentState.vx *= -.45; }
+      extraBots.forEach(bot => updateTeamBot(bot, dt));
 
-      ballState.x += ballState.vx * dt; ballState.y += ballState.vy * dt; ballState.z += ballState.vz * dt;
-      ballState.vy -= 18 * dt;
-      ballState.vx *= Math.pow(.993, dt * 60); ballState.vz *= Math.pow(.993, dt * 60);
-      if (ballState.y < ballR) { ballState.y = ballR; ballState.vy = Math.abs(ballState.vy) > 1.1 ? Math.abs(ballState.vy) * .62 : 0; ballState.vx *= .99; ballState.vz *= .99; }
-      if (Math.abs(ballState.z) > D/2 - ballR) { ballState.z = Math.sign(ballState.z) * (D/2 - ballR); ballState.vz *= -.78; }
+      // Cars can bump each other out of the way when contesting the ball.
+      const carDX = opponentState.x - carState.x, carDZ = opponentState.z - carState.z;
+      const carDistance = Math.hypot(carDX, carDZ), carHitDistance = 3.15;
+      if (carDistance < carHitDistance && Math.abs(opponentState.y - carState.y) < 1.8) {
+        const nx = carDistance > .01 ? carDX / carDistance : 1, nz = carDistance > .01 ? carDZ / carDistance : 0;
+        const overlap = carHitDistance - carDistance;
+        const closing = (opponentState.vx - carState.vx) * nx + (opponentState.vz - carState.vz) * nz;
+        const impact = Math.max(2.4, -closing + 2.4);
+        if (gameMode === 'mirror') {
+          // Keep the bot's copied state exact, but make it a solid mirrored obstacle.
+          carState.x -= nx * overlap; carState.z -= nz * overlap;
+          carState.vx -= nx * impact; carState.vz -= nz * impact;
+          limitXZ(carState, 29 + upgrades.engine * 2);
+        } else {
+          carState.x -= nx * overlap * .5; carState.z -= nz * overlap * .5;
+          opponentState.x += nx * overlap * .5; opponentState.z += nz * overlap * .5;
+          carState.vx -= nx * impact * .54; carState.vz -= nz * impact * .54;
+          opponentState.vx += nx * impact * .54; opponentState.vz += nz * impact * .54;
+          limitXZ(carState, 29 + upgrades.engine * 2); limitXZ(opponentState, 20);
+        }
+      }
+
+      const ballDistance = Math.hypot(ballState.x - carState.x, ballState.z - carState.z);
+      const spikesAttached = rumbleIsOn() && spikesTimer > 0 && ballDistance < 3.9;
+      const botBallDistance = Math.hypot(ballState.x - opponentState.x, ballState.z - opponentState.z);
+      const botSpikesAttached = gameMode === 'rumble' && botSpikesTimer > 0 && botBallDistance < 3.9;
+      if (rumbleIsOn() && (magnetTimer > 0 || plungerTimer > 0 || botMagnetTimer > 0) && ballFrozenTimer <= 0) {
+        const puller = botMagnetTimer > 0 ? opponentState : carState;
+        const dx = carState.x - ballState.x, dz = carState.z - ballState.z, dist = Math.max(.1, Math.hypot(dx, dz));
+        const pull = botMagnetTimer > 0 ? 17 : magnetTimer > 0 ? 18 : 34;
+        ballState.vx += (puller.x - ballState.x) / (botMagnetTimer > 0 ? Math.max(.1, botBallDistance) : dist) * pull * dt;
+        ballState.vz += (puller.z - ballState.z) / (botMagnetTimer > 0 ? Math.max(.1, botBallDistance) : dist) * pull * dt;
+      }
+      if (spikesAttached || botSpikesAttached) {
+        const spikeDriver = botSpikesAttached ? opponentState : carState;
+        ballState.x = spikeDriver.x + Math.sin(spikeDriver.angle) * 2.55;
+        ballState.z = spikeDriver.z + Math.cos(spikeDriver.angle) * 2.55;
+        ballState.y = spikeDriver.y + 1.12;
+        ballState.vx = spikeDriver.vx; ballState.vz = spikeDriver.vz; ballState.vy = spikeDriver.vy;
+      } else if (ballFrozenTimer > 0) {
+        ballState.vx = ballState.vy = ballState.vz = 0;
+      } else {
+        if (rumbleIsOn() && tornadoTimer > 0) {
+          const whirl = performance.now() * .015;
+          ballState.vx += Math.cos(whirl) * 10 * dt; ballState.vz += Math.sin(whirl) * 10 * dt; ballState.vy += 13 * dt;
+        }
+        ballState.x += ballState.vx * dt; ballState.y += ballState.vy * dt; ballState.z += ballState.vz * dt;
+        ballState.vy -= 18 * dt;
+        ballState.vx *= Math.pow(.993, dt * 60); ballState.vz *= Math.pow(.993, dt * 60);
+        if (ballState.y < ballR) { ballState.y = ballR; ballState.vy = Math.abs(ballState.vy) > 1.1 ? Math.abs(ballState.vy) * .62 : 0; ballState.vx *= .99; ballState.vz *= .99; }
+        // Stop a stack of 3v3 kickoff touches from launching the ball beyond the camera.
+        if (ballState.y > 13) { ballState.y = 13; ballState.vy = -Math.abs(ballState.vy) * .6; }
+        if (Math.abs(ballState.z) > D/2 - ballR) { ballState.z = Math.sign(ballState.z) * (D/2 - ballR); ballState.vz *= -.78; }
+      }
       if (Math.abs(ballState.x) > W/2 - ballR) {
         const inGoal = Math.abs(ballState.z) < goalHalf - ballR * .25 && ballState.y < 4.1;
-        if (inGoal && Math.sign(ballState.x) > 0) { blue++; scoreBlue.textContent = blue; message.textContent = 'GOAL! Blue scores!'; goalPause = 1.5; }
-        else if (inGoal && Math.sign(ballState.x) < 0) { orange++; scoreOrange.textContent = orange; message.textContent = 'Orange scores!'; goalPause = 1.5; }
+        if (inGoal && Math.sign(ballState.x) > 0) { blue++; scoreBlue.textContent = blue; earnCredits(30); message.textContent = 'GOAL! Blue scores! +30 credits'; celebrateGoal('blue'); goalPause = 2; }
+        else if (inGoal && Math.sign(ballState.x) < 0) { orange++; scoreOrange.textContent = orange; message.textContent = 'Orange scores!'; celebrateGoal('orange'); goalPause = 2; }
         else { ballState.x = Math.sign(ballState.x) * (W/2 - ballR); ballState.vx *= -.78; }
       }
-      // Either car can hit the ball. The player can also jump into it.
+      // Car-shaped hitboxes: the front bumper, rear, and sides can each make a ball touch.
+      // Mirror Bot uses the same box, reflected with its copied car state.
       function hitBallBy(driver) {
         const dx = ballState.x - driver.x, dz = ballState.z - driver.z;
-        const dist = Math.hypot(dx, dz), contactY = driver.y + 1.05;
-        const hitDistance = 1.55 + ballR;
-        if (dist >= hitDistance || Math.abs(ballState.y - contactY) >= 1.85) return;
-        const nx = dist > .001 ? dx / dist : Math.sin(driver.angle), nz = dist > .001 ? dz / dist : Math.cos(driver.angle);
+        const forwardX = Math.sin(driver.angle), forwardZ = Math.cos(driver.angle);
+        const sideX = -forwardZ, sideZ = forwardX;
+        const localForward = dx * forwardX + dz * forwardZ;
+        const localSide = dx * sideX + dz * sideZ;
+        const bumper = THREE.MathUtils.clamp(localForward, -2.32, 2.32);
+        const side = THREE.MathUtils.clamp(localSide, -1.42, 1.42);
+        const closestX = driver.x + forwardX * bumper + sideX * side;
+        const closestZ = driver.z + forwardZ * bumper + sideZ * side;
+        const hitX = ballState.x - closestX, hitZ = ballState.z - closestZ;
+        const dist = Math.hypot(hitX, hitZ), contactY = driver.y + 1.04;
+        const hitDistance = ballR + .1;
+        if (dist >= hitDistance || Math.abs(ballState.y - contactY) >= 1.9) return;
+        const nx = dist > .001 ? hitX / dist : forwardX, nz = dist > .001 ? hitZ / dist : forwardZ;
         const overlap = hitDistance - dist; ballState.x += nx * overlap; ballState.z += nz * overlap;
         const hit = Math.max(0, (driver.vx - ballState.vx) * nx + (driver.vz - ballState.vz) * nz);
-        ballState.vx += nx * (hit * 1.25 + 5) + driver.vx * .22;
-        ballState.vz += nz * (hit * 1.25 + 5) + driver.vz * .22;
-        ballState.vy = Math.max(ballState.vy, 1.8 + Math.max(0, driver.vy) * .55);
+        const power = (driver === carState && powerHitTimer > 0) || (driver === opponentState && botPowerHitTimer > 0) ? 2.35 : 1;
+        ballState.vx += nx * (hit * 1.25 + 5) * power + driver.vx * .22;
+        ballState.vz += nz * (hit * 1.25 + 5) * power + driver.vz * .22;
+        ballState.vy = Math.min(16, Math.max(ballState.vy, 1.8 + Math.max(0, driver.vy) * .55));
         const bSpeed = Math.hypot(ballState.vx, ballState.vz); if (bSpeed > 36) { ballState.vx *= 36 / bSpeed; ballState.vz *= 36 / bSpeed; }
       }
-      hitBallBy(carState);
-      hitBallBy(opponentState);
-      car.position.set(carState.x, carState.y, carState.z); car.rotation.set(0, carState.angle, 0);
+      if (!spikesAttached && !botSpikesAttached && ballFrozenTimer <= 0) { hitBallBy(carState); hitBallBy(opponentState); extraBots.forEach(bot => hitBallBy(bot.state)); }
+      const wallLean = carState.wallSide ? -carState.wallSide * Math.min(1.35, .62 + carState.y * .17) : 0;
+      const flipProgress = carState.flipTimer > 0 ? 1 - carState.flipTimer / .62 : 0;
+      const flipPitch = carState.wallSide ? -carState.wallSide * .42 : carState.flipTimer > 0 ? flipProgress * Math.PI * 2 : 0;
+      car.position.set(carState.x, carState.y, carState.z);
+      car.rotation.set(flipPitch, carState.angle, wallLean);
       car.userData.flame.visible = boosting && forward;
-      opponent.position.set(opponentState.x, opponentState.y, opponentState.z); opponent.rotation.set(0, opponentState.angle, 0);
-      opponent.userData.flame.visible = false;
+      car.userData.spikes.visible = spikesTimer > 0;
+      opponent.position.set(opponentState.x, opponentState.y, opponentState.z);
+      if (gameMode === 'mirror') {
+        opponent.rotation.set(carState.wallSide ? -carState.wallSide * .42 : 0, opponentState.angle, wallLean);
+        opponent.userData.flame.visible = boosting && forward;
+      } else {
+        const opponentWallLean = opponentState.wallSide ? -opponentState.wallSide * Math.min(1.35, .62 + opponentState.y * .17) : 0;
+        opponent.rotation.set(opponentState.wallSide ? -opponentState.wallSide * .42 : 0, opponentState.angle, opponentWallLean);
+        opponent.userData.flame.visible = opponentBoosting;
+        opponent.userData.spikes.visible = gameMode === 'rumble' && botSpikesTimer > 0;
+      }
+      ballVisual.visible = true;
       ballVisual.position.set(ballState.x, ballState.y, ballState.z);
+      ballGlow.scale.setScalar(1 + Math.sin(performance.now() * .008) * .07);
       ballVisual.rotation.x += ballState.vz * dt / ballR;
       ballVisual.rotation.z -= ballState.vx * dt / ballR;
+      updateRumbleVisuals();
     }
     const desired = new THREE.Vector3();
     const lookAt = new THREE.Vector3();
+    const opponentDesired = new THREE.Vector3();
+    const opponentLookAt = new THREE.Vector3();
     function animate(now) {
       requestAnimationFrame(animate);
       const dt = Math.min((now - last) / 1000, .033); last = now;
       update(dt);
-      const behind = new THREE.Vector3(-Math.sin(carState.angle) * 10, 6.2, -Math.cos(carState.angle) * 10);
+      updateConfetti(dt);
+      updateFans(dt);
+      updateBoostTrail(dt);
+      const carSpeed = Math.hypot(carState.vx, carState.vz);
+      const cameraDistance = 10 + Math.min(3.4, carSpeed * .15);
+      const behind = new THREE.Vector3(-Math.sin(carState.angle) * cameraDistance, 6.2 + Math.min(1.2, carSpeed * .04), -Math.cos(carState.angle) * cameraDistance);
       desired.set(carState.x + behind.x, carState.y + behind.y, carState.z + behind.z);
+      if (goalShake > 0) {
+        goalShake = Math.max(0, goalShake - dt);
+        if (gameSettings.cameraShake) {
+          const shake = goalShake * .8;
+          desired.x += (Math.random() - .5) * shake;
+          desired.y += (Math.random() - .5) * shake;
+          desired.z += (Math.random() - .5) * shake;
+        }
+      }
       camera.position.lerp(desired, 1 - Math.pow(.0008, dt));
-      lookAt.set(carState.x + Math.sin(carState.angle) * 2, .8 + carState.y, carState.z + Math.cos(carState.angle) * 2);
+      const lookAhead = 2 + Math.min(5, carSpeed * .23);
+      const targetFov = 58 + Math.min(9, carSpeed * .32);
+      camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, Math.min(1, dt * 5));
+      lookAt.set(carState.x + Math.sin(carState.angle) * lookAhead, .8 + carState.y, carState.z + Math.cos(carState.angle) * lookAhead);
       camera.lookAt(lookAt);
-      composer.render();
+      const splitScreen = gameStarted && gameMode === 'local';
+      if (splitScreen) {
+        const opponentSpeed = Math.hypot(opponentState.vx, opponentState.vz);
+        const opponentDistance = 10 + Math.min(3.4, opponentSpeed * .15);
+        const opponentBehind = new THREE.Vector3(-Math.sin(opponentState.angle) * opponentDistance, 6.2 + Math.min(1.2, opponentSpeed * .04), -Math.cos(opponentState.angle) * opponentDistance);
+        opponentDesired.set(opponentState.x + opponentBehind.x, opponentState.y + opponentBehind.y, opponentState.z + opponentBehind.z);
+        opponentCamera.position.lerp(opponentDesired, 1 - Math.pow(.0008, dt));
+        const opponentLookAhead = 2 + Math.min(5, opponentSpeed * .23);
+        opponentCamera.fov = THREE.MathUtils.lerp(opponentCamera.fov, 58 + Math.min(9, opponentSpeed * .32), Math.min(1, dt * 5));
+        opponentLookAt.set(opponentState.x + Math.sin(opponentState.angle) * opponentLookAhead, .8 + opponentState.y, opponentState.z + Math.cos(opponentState.angle) * opponentLookAhead);
+        opponentCamera.lookAt(opponentLookAt);
+        const halfWidth = Math.floor(innerWidth / 2);
+        camera.aspect = halfWidth / innerHeight;
+        opponentCamera.aspect = (innerWidth - halfWidth) / innerHeight;
+        camera.updateProjectionMatrix(); opponentCamera.updateProjectionMatrix();
+        renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true);
+        renderer.setViewport(0, 0, halfWidth, innerHeight); renderer.setScissor(0, 0, halfWidth, innerHeight); renderer.render(scene, camera);
+        renderer.setViewport(halfWidth, 0, innerWidth - halfWidth, innerHeight); renderer.setScissor(halfWidth, 0, innerWidth - halfWidth, innerHeight); renderer.render(scene, opponentCamera);
+        renderer.setScissorTest(false);
+      } else {
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setViewport(0, 0, innerWidth, innerHeight);
+        renderer.render(scene, camera);
+      }
+      if (!garageScreen.hidden) {
+        garagePreviewCar.rotation.y += dt * .38;
+        garagePreviewRenderer.render(garagePreviewScene, garagePreviewCamera);
+      }
     }
-    addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+    addEventListener('resize', () => { camera.aspect = opponentCamera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); opponentCamera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
     if (!renderer.capabilities.isWebGL2) document.querySelector('#error').classList.add('show');
     requestAnimationFrame(animate);
   </script>
