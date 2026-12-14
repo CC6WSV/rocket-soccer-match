@@ -23,6 +23,11 @@
     #orange-boost[hidden] { display: none; }
     #powerup { position: fixed; z-index: 2; right: 20px; bottom: 158px; width: 150px; padding: 9px 10px; border: 1px solid #c27cff; border-radius: 10px; background: #211237df; color: #f1d2ff; font-weight: 900; font-size: 12px; letter-spacing: .07em; text-align: center; box-shadow: 0 0 16px #954cff33; }
     #powerup[hidden] { display: none; }
+    #free-rumble-picker { position: fixed; z-index: 2; right: 20px; bottom: 234px; width: 170px; padding: 8px; border: 1px solid #d6a8ff; border-radius: 9px; background: #211237df; color: #f2d9ff; font: 800 12px system-ui, sans-serif; }
+    #free-rumble-picker[hidden] { display: none; }
+    .keybind-options { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+    .keybind-options button { min-width: 62px; padding: 6px 7px; border: 1px solid #84b8d9; border-radius: 6px; background: #0b1d31; color: #f4fbff; font: 800 11px system-ui, sans-serif; cursor: pointer; }
+    .keybind-options button.listening { border-color: #ffe283; background: #88550f; color: #fff8dc; }
     #powerup-name { display: block; margin-top: 3px; color: #fff3ad; font-size: 15px; letter-spacing: .02em; }
     #boost-meter, .boost-meter { height: 8px; margin-top: 6px; overflow: hidden; border-radius: 4px; background: #4b4325; }
     #boost-fill, .boost-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #f4a825, #fff18a); transition: width .1s linear; }
@@ -177,10 +182,13 @@
       <button type="button" data-minutes="5">5 min</button>
     </div>
   </div>
-  <div class="controls"><kbd>P1</kbd> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive · <kbd>Space</kbd> boost · <kbd>J</kbd> jump / flip · <kbd>E</kbd> Rumble &nbsp; | &nbsp; <kbd>P2</kbd> arrows drive · <kbd>.</kbd> boost · <kbd>/</kbd> jump</div>
+  <div id="controls-help" class="controls"><kbd>P1</kbd> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive · <kbd>Space</kbd> boost · <kbd>J</kbd> jump / flip · <kbd>E</kbd> Rumble &nbsp; | &nbsp; <kbd>P2</kbd> arrows drive · <kbd>.</kbd> boost · <kbd>/</kbd> jump</div>
   <div id="boost">BLUE BOOST <span id="boost-value">100</span><div id="boost-meter"><div id="boost-fill"></div></div></div>
   <div id="orange-boost" hidden>ORANGE BOOST <span id="orange-boost-value">100</span><div class="boost-meter"><div id="orange-boost-fill" class="boost-fill"></div></div></div>
   <div id="powerup" hidden>RUMBLE POWER <span id="powerup-name">NEXT IN 8</span><small>Press E to use</small></div>
+  <select id="free-rumble-picker" hidden aria-label="Free Mode Rumble power">
+    <option value="HAYMAKER">Haymaker</option><option value="MAGNETIZER">Magnetizer</option><option value="PLUNGER">Plunger</option><option value="SPIKES">Spikes</option><option value="FREEZER">Freezer</option><option value="GRAPPLING HOOK">Grappling Hook</option><option value="POWER HITTER">Power Hitter</option><option value="TORNADO">Tornado</option><option value="THE BOOT">The Boot</option><option value="SWAPPER">Swapper</option><option value="DISRUPTOR">Disruptor</option>
+  </select>
   <div id="speed"><span id="speed-value">0</span> KM/H</div>
   <div id="wall-ride">WALL RIDE READY<div id="wall-meter"><div id="wall-fill"></div></div></div>
   <div id="mode-indicator" hidden>MIRROR BOT MODE</div>
@@ -297,6 +305,7 @@
       <div class="setting-row"><span>CAMERA SHAKE</span><div class="custom-options"><button type="button" data-shake="on">On</button><button type="button" data-shake="off">Off</button></div></div>
       <div class="setting-row"><span>CLASSIC RUMBLE</span><select id="classic-rumble" aria-label="Classic Rumble power-up"><option value="off">Off</option><option value="random">Random</option><option value="HAYMAKER">Haymaker</option><option value="MAGNETIZER">Magnetizer</option><option value="PLUNGER">Plunger</option><option value="SPIKES">Spikes</option><option value="FREEZER">Freezer</option><option value="GRAPPLING HOOK">Grappling Hook</option><option value="POWER HITTER">Power Hitter</option><option value="TORNADO">Tornado</option><option value="THE BOOT">The Boot</option><option value="SWAPPER">Swapper</option><option value="DISRUPTOR">Disruptor</option></select></div>
       <div class="setting-row"><span>MIRROR RUMBLE</span><select id="mirror-rumble" aria-label="Mirror Rumble power-up"><option value="off">Off</option><option value="random">Random</option><option value="HAYMAKER">Haymaker</option><option value="MAGNETIZER">Magnetizer</option><option value="PLUNGER">Plunger</option><option value="SPIKES">Spikes</option><option value="FREEZER">Freezer</option><option value="GRAPPLING HOOK">Grappling Hook</option><option value="POWER HITTER">Power Hitter</option><option value="TORNADO">Tornado</option><option value="THE BOOT">The Boot</option><option value="SWAPPER">Swapper</option><option value="DISRUPTOR">Disruptor</option></select></div>
+      <div class="setting-row"><span>KEYBINDS<br><small>Click one, then press a key</small></span><div id="keybind-options" class="keybind-options"><button type="button" data-bind="forward">FORWARD</button><button type="button" data-bind="backward">BACK</button><button type="button" data-bind="left">LEFT</button><button type="button" data-bind="right">RIGHT</button><button type="button" data-bind="boost">BOOST</button><button type="button" data-bind="jump">JUMP</button><button type="button" data-bind="rumble">RUMBLE</button></div></div>
       <button id="close-settings" type="button">DONE</button>
     </section>
   </div>
@@ -349,6 +358,9 @@
     const shakeButtons = [...document.querySelectorAll('[data-shake]')];
     const classicRumbleSelect = document.querySelector('#classic-rumble');
     const mirrorRumbleSelect = document.querySelector('#mirror-rumble');
+    const freeRumblePicker = document.querySelector('#free-rumble-picker');
+    const controlsHelp = document.querySelector('#controls-help');
+    const keybindButtons = [...document.querySelectorAll('[data-bind]')];
     const homeButton = document.querySelector('#home-button');
     const goalCelebration = document.querySelector('#goal-celebration');
     const kickoff = document.querySelector('#kickoff');
@@ -391,19 +403,32 @@
     renderer.toneMappingExposure = 1.12;
     mount.appendChild(renderer.domElement);
     const settingsStorageKey = 'rocket-soccer-settings-v1';
-    let gameSettings = { graphics: 'high', cameraShake: true, classicRumble: 'off', mirrorRumble: 'off' };
+    const defaultKeybinds = { forward: 'w', backward: 's', left: 'a', right: 'd', boost: ' ', jump: 'j', rumble: 'e' };
+    let gameSettings = { graphics: 'high', cameraShake: true, classicRumble: 'off', mirrorRumble: 'off', freeRumble: 'HAYMAKER', keybinds: { ...defaultKeybinds } };
     try {
       const savedSettings = JSON.parse(localStorage.getItem(settingsStorageKey) || '{}');
       if (savedSettings.graphics === 'performance') gameSettings.graphics = 'performance';
       if (typeof savedSettings.cameraShake === 'boolean') gameSettings.cameraShake = savedSettings.cameraShake;
       if (typeof savedSettings.classicRumble === 'string') gameSettings.classicRumble = savedSettings.classicRumble;
       if (typeof savedSettings.mirrorRumble === 'string') gameSettings.mirrorRumble = savedSettings.mirrorRumble;
+      if (typeof savedSettings.freeRumble === 'string') gameSettings.freeRumble = savedSettings.freeRumble;
+      if (savedSettings.keybinds && typeof savedSettings.keybinds === 'object') {
+        Object.keys(defaultKeybinds).forEach(action => {
+          if (typeof savedSettings.keybinds[action] === 'string' && savedSettings.keybinds[action]) gameSettings.keybinds[action] = savedSettings.keybinds[action];
+        });
+      }
     } catch { /* Default settings are used if browser storage is unavailable. */ }
     function updateSettingsButtons() {
       graphicsButtons.forEach(button => button.classList.toggle('active', button.dataset.graphics === gameSettings.graphics));
       shakeButtons.forEach(button => button.classList.toggle('active', (button.dataset.shake === 'on') === gameSettings.cameraShake));
       classicRumbleSelect.value = gameSettings.classicRumble;
       mirrorRumbleSelect.value = gameSettings.mirrorRumble;
+      freeRumblePicker.value = gameSettings.freeRumble;
+      keybindButtons.forEach(button => {
+        const key = gameSettings.keybinds[button.dataset.bind];
+        button.textContent = `${button.dataset.bind.toUpperCase()} · ${key === ' ' ? 'SPACE' : key.toUpperCase()}`;
+      });
+      controlsHelp.innerHTML = `<kbd>P1</kbd> <kbd>${gameSettings.keybinds.forward.toUpperCase()}</kbd><kbd>${gameSettings.keybinds.left.toUpperCase()}</kbd><kbd>${gameSettings.keybinds.backward.toUpperCase()}</kbd><kbd>${gameSettings.keybinds.right.toUpperCase()}</kbd> drive · <kbd>${gameSettings.keybinds.boost === ' ' ? 'Space' : gameSettings.keybinds.boost.toUpperCase()}</kbd> boost · <kbd>${gameSettings.keybinds.jump.toUpperCase()}</kbd> jump / flip · <kbd>${gameSettings.keybinds.rumble.toUpperCase()}</kbd> Rumble &nbsp; | &nbsp; <kbd>P2</kbd> arrows drive · <kbd>.</kbd> boost · <kbd>/</kbd> jump`;
     }
     function applySettings() {
       const high = gameSettings.graphics === 'high';
@@ -1185,6 +1210,7 @@
       if (gameMode === 'rumble') return 'random';
       if (gameMode === 'classic') return gameSettings.classicRumble;
       if (gameMode === 'mirror') return gameSettings.mirrorRumble;
+      if (gameMode === 'free') return gameSettings.freeRumble;
       return 'off';
     }
     function rumbleIsOn() {
@@ -1197,11 +1223,12 @@
     }
     function updatePowerupUI() {
       powerupBox.hidden = !gameStarted || !rumbleIsOn();
+      freeRumblePicker.hidden = !gameStarted || gameMode !== 'free';
       if (!rumbleIsOn()) return;
       powerupName.textContent = rumblePower || `NEXT IN ${Math.max(1, Math.ceil(rumblePickupTimer))}`;
     }
     function resetRumble() {
-      rumblePower = null; rumblePickupTimer = 5;
+      rumblePower = gameMode === 'free' ? chooseRumblePower() : null; rumblePickupTimer = gameMode === 'free' ? 0 : 5;
       ballFrozenTimer = magnetTimer = plungerTimer = spikesTimer = powerHitTimer = tornadoTimer = botDisruptTimer = 0;
       botRumbleTimer = 6; botMagnetTimer = botSpikesTimer = botPowerHitTimer = 0;
       grappleTimer = impactTimer = bootTimer = swapTimer = 0;
@@ -1229,7 +1256,9 @@
       }
       if (rumblePower === 'DISRUPTOR') botDisruptTimer = 3.2;
       message.textContent = `${rumblePower}!`;
-      rumblePower = null; rumblePickupTimer = 7 + Math.random() * 3; updatePowerupUI();
+      rumblePower = gameMode === 'free' ? chooseRumblePower() : null;
+      rumblePickupTimer = gameMode === 'free' ? 0 : 7 + Math.random() * 3;
+      updatePowerupUI();
     }
     function updateRumble(dt) {
       if (!rumbleIsOn()) return;
@@ -1296,19 +1325,32 @@
       swapRingA.position.set(carState.x, carState.y + .14, carState.z); swapRingB.position.set(opponentState.x, opponentState.y + .14, opponentState.z);
     }
     renderLeaderboard(); updateRankDisplays(); updateGarage();
+    let waitingForBind = null;
     addEventListener('keydown', e => {
       const k = e.key.toLowerCase();
       if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
-      if (!settingsModal.hidden) { if (k === 'escape') settingsModal.hidden = true; return; }
+      if (!settingsModal.hidden) {
+        if (waitingForBind && k !== 'escape' && !['shift', 'control', 'alt', 'meta'].includes(k)) {
+          gameSettings.keybinds[waitingForBind] = k;
+          waitingForBind = null;
+          keybindButtons.forEach(button => button.classList.remove('listening'));
+          applySettings();
+        } else if (k === 'escape') {
+          waitingForBind = null;
+          keybindButtons.forEach(button => button.classList.remove('listening'));
+          settingsModal.hidden = true;
+        }
+        return;
+      }
       if (!gameStarted && (k === 'enter' || k === ' ')) { startFromHome(); return; }
       keys.add(k);
       if (gameStarted && k === 'r') resetRound();
-      if (gameStarted && k === 'j' && !e.repeat) {
+      if (gameStarted && k === gameSettings.keybinds.jump && !e.repeat) {
         if (carState.grounded) { carState.vy = 8.4; carState.grounded = false; carState.jumpCount = 1; }
         else if (carState.jumpCount === 1 && !carState.wallSide) { carState.vy = Math.max(carState.vy, 5.8); carState.jumpCount = 2; carState.flipTimer = .62; carState.vx += Math.sin(carState.angle) * 11.5; carState.vz += Math.cos(carState.angle) * 11.5; message.textContent = 'FORWARD DODGE!'; }
       }
       if (gameStarted && gameMode === 'local' && k === '/' && opponentState.grounded) { opponentState.vy = 8.4; opponentState.grounded = false; }
-      if (gameStarted && k === 'e' && !e.repeat) useRumblePower();
+      if (gameStarted && k === gameSettings.keybinds.rumble && !e.repeat) useRumblePower();
     });
     addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
     function updateTimer() {
@@ -1522,6 +1564,16 @@
     shakeButtons.forEach(button => button.addEventListener('click', () => { gameSettings.cameraShake = button.dataset.shake === 'on'; applySettings(); }));
     classicRumbleSelect.addEventListener('change', () => { gameSettings.classicRumble = classicRumbleSelect.value; applySettings(); });
     mirrorRumbleSelect.addEventListener('change', () => { gameSettings.mirrorRumble = mirrorRumbleSelect.value; applySettings(); });
+    keybindButtons.forEach(button => button.addEventListener('click', () => {
+      waitingForBind = button.dataset.bind;
+      keybindButtons.forEach(option => option.classList.toggle('listening', option === button));
+      button.textContent = 'PRESS A KEY';
+    }));
+    freeRumblePicker.addEventListener('change', () => {
+      gameSettings.freeRumble = freeRumblePicker.value;
+      if (gameMode === 'free') { rumblePower = chooseRumblePower(); rumblePickupTimer = 0; updatePowerupUI(); }
+      applySettings();
+    });
     playButton.addEventListener('click', startFromHome);
     homeButton.addEventListener('click', () => {
       gameStarted = false; matchOver = false; keys.clear();
@@ -1639,16 +1691,16 @@
       updateRumble(dt); updateBotRumble(dt);
       carState.flipTimer = Math.max(0, carState.flipTimer - dt);
       const extraBots = activeTeamBots();
-      const forward = keys.has('w') || (gameMode !== 'local' && keys.has('arrowup'));
-      const backward = keys.has('s') || (gameMode !== 'local' && keys.has('arrowdown'));
-      const left = keys.has('a') || (gameMode !== 'local' && keys.has('arrowleft'));
-      const right = keys.has('d') || (gameMode !== 'local' && keys.has('arrowright'));
+      const forward = keys.has(gameSettings.keybinds.forward) || (gameMode !== 'local' && keys.has('arrowup'));
+      const backward = keys.has(gameSettings.keybinds.backward) || (gameMode !== 'local' && keys.has('arrowdown'));
+      const left = keys.has(gameSettings.keybinds.left) || (gameMode !== 'local' && keys.has('arrowleft'));
+      const right = keys.has(gameSettings.keybinds.right) || (gameMode !== 'local' && keys.has('arrowright'));
       const speed = Math.hypot(carState.vx, carState.vz);
       const carSpec = carCatalog[selectedVehicle] || carCatalog.racer;
       const handling = upgrades.grip * .13 + (carSpec.grip - carCatalog.racer.grip) * .022;
       if (left) carState.angle += (1.65 + handling + Math.min(speed / 24, 1.0)) * dt;
       if (right) carState.angle -= (1.65 + handling + Math.min(speed / 24, 1.0)) * dt;
-      const boosting = keys.has(' ') && forward && boost > 0;
+      const boosting = keys.has(gameSettings.keybinds.boost) && forward && boost > 0;
       const thrust = (boosting ? 29 : 18) + upgrades.engine * 1.6 + (carSpec.speed - carCatalog.racer.speed) * .08;
       const input = forward ? 1 : backward ? -.65 : 0;
       carState.vx += Math.sin(carState.angle) * thrust * input * dt;
