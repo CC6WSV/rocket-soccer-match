@@ -205,6 +205,7 @@
         <button type="button" data-game-mode="rumble">Rumble</button>
         <button type="button" data-game-mode="twovtwo">2v2 Bots</button>
         <button type="button" data-game-mode="threevthree">3v3 Bots</button>
+        <button type="button" data-game-mode="free">Free Mode</button>
       </div>
       <p id="mode-description">Classic Bot chases the ball and tries to score.</p>
       <div class="home-label">YOUR USERNAME</div>
@@ -1311,6 +1312,7 @@
     });
     addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
     function updateTimer() {
+      if (gameMode === 'free') { timer.textContent = 'FREE'; return; }
       const wholeSeconds = Math.ceil(Math.max(0, timeLeft));
       timer.textContent = `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, '0')}`;
     }
@@ -1335,7 +1337,7 @@
     }
     function updateModeIndicator() {
       modeIndicator.hidden = !gameStarted || gameMode === 'classic';
-      modeIndicator.textContent = gameMode === 'mirror' ? 'MIRROR BOT MODE' : gameMode === 'rumble' ? 'RUMBLE MODE' : 'LOCAL 2 PLAYER';
+      modeIndicator.textContent = gameMode === 'mirror' ? 'MIRROR BOT MODE' : gameMode === 'rumble' ? 'RUMBLE MODE' : gameMode === 'free' ? 'FREE MODE' : 'LOCAL 2 PLAYER';
       splitDivider.hidden = !gameStarted || gameMode !== 'local';
       updatePowerupUI();
     }
@@ -1410,13 +1412,13 @@
       }
     }
     function startMatch(minutes) {
-      matchLength = minutes * 60;
+      matchLength = gameMode === 'free' ? Infinity : minutes * 60;
       timeLeft = matchLength;
       matchOver = false;
       blue = 0; orange = 0;
       scoreBlue.textContent = blue; scoreOrange.textContent = orange;
-      const modeName = gameMode === 'mirror' ? 'Mirror Bot' : gameMode === 'local' ? '2 Player Local' : gameMode === 'rumble' ? 'Rumble' : gameMode === 'twovtwo' ? '2v2 Bots' : gameMode === 'threevthree' ? '3v3 Bots' : 'Classic Bot';
-      message.textContent = `${minutes}-minute ${modeName} match started!`;
+      const modeName = gameMode === 'mirror' ? 'Mirror Bot' : gameMode === 'local' ? '2 Player Local' : gameMode === 'rumble' ? 'Rumble' : gameMode === 'twovtwo' ? '2v2 Bots' : gameMode === 'threevthree' ? '3v3 Bots' : gameMode === 'free' ? 'Free Mode' : 'Classic Bot';
+      message.textContent = gameMode === 'free' ? 'Free Mode started — no timer, no bot. Practice as long as you want!' : `${minutes}-minute ${modeName} match started!`;
       timerButtons.forEach(button => button.classList.toggle('active', Number(button.dataset.minutes) === minutes));
       if (rumbleIsOn()) resetRumble();
       updateTimer(); resetRound(); startKickoff();
@@ -1469,6 +1471,9 @@
       } else if (gameMode === 'threevthree') {
         drawNameplate(opponentNameplate, 'ORANGE TEAM', '3V3 BOTS', '#ffad55');
         modeDescription.textContent = 'You and two blue teammates face three orange bots in a crowded team match.';
+      } else if (gameMode === 'free') {
+        drawNameplate(opponentNameplate, 'FREE PLAY', 'PRACTICE', '#86e8ff');
+        modeDescription.textContent = 'A solo practice arena with unlimited time. Drive, boost, wall ride, and score at your own pace.';
       } else {
         drawNameplate(opponentNameplate, 'NOVA BOT', 'CHALLENGER', '#ffad55');
         modeDescription.textContent = 'Classic Bot chases the ball and tries to score.';
@@ -1531,6 +1536,7 @@
       Object.assign(opponentState, { x: 31, z: 0, y: 0, vx: 0, vz: 0, angle: -Math.PI / 2, vy: 0, grounded: true, wallSide: 0, wallTimer: 0 });
       Object.assign(ballState, { x: 0, y: ballR, z: 0, vx: 0, vy: 0, vz: 0 });
       resetTeamBots();
+      opponent.visible = gameMode !== 'free';
       boost = maxBoost(); opponentBoost = 100; opponentBoosting = false; updateBoost(); updateOpponentBoost();
       ballVisual.rotation.set(0, 0, 0); updateSpeed();
       updateWallRide();
@@ -1728,7 +1734,7 @@
         opponentState.wallSide = carState.wallSide; opponentState.wallTimer = carState.wallTimer;
       } else if (gameMode === 'local') {
         updateLocalOpponent(dt);
-      } else {
+      } else if (gameMode !== 'free') {
         // Nova and Rumble Bot use boost, grab pads, and climb the curved side ramps when the ball is up there.
         const targetX = ballState.x - 0.7;
         const ballNearSideWall = Math.abs(ballState.z) > D / 2 - 7;
@@ -1846,7 +1852,11 @@
         ballState.vy = Math.min(16, Math.max(ballState.vy, 1.8 + Math.max(0, driver.vy) * .55));
         const bSpeed = Math.hypot(ballState.vx, ballState.vz); if (bSpeed > 36) { ballState.vx *= 36 / bSpeed; ballState.vz *= 36 / bSpeed; }
       }
-      if (!spikesAttached && !botSpikesAttached && ballFrozenTimer <= 0) { hitBallBy(carState); hitBallBy(opponentState); extraBots.forEach(bot => hitBallBy(bot.state)); }
+      if (!spikesAttached && !botSpikesAttached && ballFrozenTimer <= 0) {
+        hitBallBy(carState);
+        if (gameMode !== 'free') hitBallBy(opponentState);
+        extraBots.forEach(bot => hitBallBy(bot.state));
+      }
       const wallLean = carState.wallSide ? -carState.wallSide * Math.min(1.35, .62 + carState.y * .17) : 0;
       const flipProgress = carState.flipTimer > 0 ? 1 - carState.flipTimer / .62 : 0;
       const flipPitch = carState.wallSide ? -carState.wallSide * .42 : carState.flipTimer > 0 ? flipProgress * Math.PI * 2 : 0;
