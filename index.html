@@ -1871,12 +1871,12 @@
       }
       if (Math.abs(ballState.x) > W/2 - ballR) {
         const inGoal = Math.abs(ballState.z) < goalHalf - ballR * .25 && ballState.y < 4.1;
-        if (inGoal && Math.sign(ballState.x) > 0) { blue++; scoreBlue.textContent = blue; earnCredits(30); message.textContent = 'GOAL! Blue scores! +30 credits'; celebrateGoal('blue'); Object.assign(ballState, { x: 0, y: ballR, z: 0, vx: 0, vy: 0, vz: 0 }); goalPause = 2; }
-        else if (inGoal && Math.sign(ballState.x) < 0) { orange++; scoreOrange.textContent = orange; message.textContent = 'Orange scores!'; celebrateGoal('orange'); Object.assign(ballState, { x: 0, y: ballR, z: 0, vx: 0, vy: 0, vz: 0 }); goalPause = 2; }
+        if (inGoal && Math.sign(ballState.x) > 0) { blue++; scoreBlue.textContent = blue; earnCredits(30); message.textContent = 'GOAL! Blue scores! +30 credits'; celebrateGoal('blue'); ballState.x = W / 2 - ballR; ballState.y = ballR; ballState.vx = ballState.vy = ballState.vz = 0; goalPause = 2; }
+        else if (inGoal && Math.sign(ballState.x) < 0) { orange++; scoreOrange.textContent = orange; message.textContent = 'Orange scores!'; celebrateGoal('orange'); ballState.x = -W / 2 + ballR; ballState.y = ballR; ballState.vx = ballState.vy = ballState.vz = 0; goalPause = 2; }
         else { ballState.x = Math.sign(ballState.x) * (W/2 - ballR); ballState.vx *= -.78; }
       }
-      // Last safety net for slow devices or an unusual power-up interaction.
-      if (![ballState.x, ballState.y, ballState.z, ballState.vx, ballState.vy, ballState.vz].every(Number.isFinite) || Math.abs(ballState.x) > W || Math.abs(ballState.z) > D || ballState.y < ballR - 1 || ballState.y > 20) {
+      // Last safety net for a broken physics value. Normal wall hits bounce instead of teleporting.
+      if (![ballState.x, ballState.y, ballState.z, ballState.vx, ballState.vy, ballState.vz].every(Number.isFinite)) {
         Object.assign(ballState, { x: 0, y: ballR, z: 0, vx: 0, vy: 0, vz: 0 });
       }
       // Car-shaped hitboxes: the front bumper, rear, and sides can each make a ball touch.
