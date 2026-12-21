@@ -422,12 +422,13 @@
     const lootOpening = document.querySelector('#loot-opening');
     const lootOpeningResult = document.querySelector('#loot-opening-result');
     // A little extra room gives 3v3 kickoffs space without cars piling into the ball.
-    const W = 90, D = 52, goalHalf = 5.5, ballR = 1.5, arenaRampRadius = 3.25;
+    // Standard Rocket League proportions, enlarged to 1.5× for a huge open arena.
+    const W = 135, D = 101.25, goalHalf = 8.25, goalHeight = 6.3, ballR = 1.5, arenaRampRadius = 3.25;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#587d9d');
-    scene.fog = new THREE.Fog('#587d9d', 62, 130);
-    const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 180);
-    const opponentCamera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 180);
+    scene.fog = new THREE.Fog('#587d9d', 90, 205);
+    const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 260);
+    const opponentCamera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 260);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(innerWidth, innerHeight);
@@ -593,16 +594,16 @@
     for (const x of [-W/2, W/2]) {
       const color = x < 0 ? blueMat : orangeMat;
       const goal = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.09, goalHalf * 2), color); goal.position.set(x, 0.08, 0); scene.add(goal);
-      const postGeo = new THREE.CylinderGeometry(0.17, 0.17, 4.2, 14);
-      for (const z of [-goalHalf, goalHalf]) { const post = new THREE.Mesh(postGeo, color); post.position.set(x, 2.1, z); post.castShadow = true; scene.add(post); }
-      const crossbar = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, goalHalf * 2), color); crossbar.position.set(x, 4.2, 0); crossbar.castShadow = true; scene.add(crossbar);
+      const postGeo = new THREE.CylinderGeometry(0.21, 0.21, goalHeight, 14);
+      for (const z of [-goalHalf, goalHalf]) { const post = new THREE.Mesh(postGeo, color); post.position.set(x, goalHeight / 2, z); post.castShadow = true; scene.add(post); }
+      const crossbar = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.26, goalHalf * 2), color); crossbar.position.set(x, goalHeight, 0); crossbar.castShadow = true; scene.add(crossbar);
       // A subtle net grid behind the goal line.
       const netMat = new THREE.LineBasicMaterial({ color: x < 0 ? '#79bdff' : '#ffc17e', transparent: true, opacity: 0.38 });
-      const netX = x + (x < 0 ? -3.5 : 3.5);
+      const netX = x + (x < 0 ? -5.25 : 5.25);
       for (let z = -goalHalf; z <= goalHalf + .01; z += 1.5) {
-        const net = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, .15, z), new THREE.Vector3(netX, 4.1, z)]), netMat); scene.add(net);
+        const net = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, .15, z), new THREE.Vector3(netX, goalHeight - .1, z)]), netMat); scene.add(net);
       }
-      for (let y = 0.6; y < 4; y += 0.8) {
+      for (let y = 0.6; y < goalHeight; y += 0.8) {
         const net = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, y, -goalHalf), new THREE.Vector3(netX, y, goalHalf)]), netMat); scene.add(net);
       }
     }
@@ -656,10 +657,11 @@
     function addGrandstand(side) {
       const base = new THREE.Mesh(new THREE.BoxGeometry(W + 14, 1.3, 7.4), mat('#15293d'));
       base.position.set(0, .52, side * (D / 2 + 5.2)); base.castShadow = true; base.receiveShadow = true; scene.add(base);
+      const columns = 42, seatStep = (W + 5) / columns;
       for (let row = 0; row < 4; row++) {
-        for (let column = 0; column < 34; column++) {
+        for (let column = 0; column < columns; column++) {
           const seat = new THREE.Mesh(new THREE.BoxGeometry(1.25, .32, .62), seatMats[(column * 3 + row * 5 + (side > 0 ? 1 : 0)) % seatMats.length]);
-          seat.position.set(-W / 2 - 3.2 + column * 1.9, 1.2 + row * .58, side * (D / 2 + 2.4 + row * .72));
+          seat.position.set(-W / 2 - 2.5 + column * seatStep, 1.2 + row * .58, side * (D / 2 + 2.4 + row * .72));
           seat.castShadow = true; scene.add(seat);
           if ((column + row) % 2 === 0) {
             const fan = new THREE.Group();
@@ -723,8 +725,8 @@
       group.position.set(x, 0, z); scene.add(group);
       boostPads.push({ x, z, amount, respawn, cooldown: 0, group, light });
     }
-    for (const [x, z] of [[-25, -13], [-25, 13], [-13, -10], [-13, 10], [13, -10], [13, 10], [25, -13], [25, 13]]) addBoostPad(x, z, 32, 3.5);
-    addBoostPad(0, -15, 100, 6); addBoostPad(0, 15, 100, 6);
+    for (const [x, z] of [[-45, -28], [-45, 28], [-32, -18], [-32, 18], [-15, -32], [-15, 32], [15, -32], [15, 32], [32, -18], [32, 18], [45, -28], [45, 28]]) addBoostPad(x, z, 32, 3.5);
+    addBoostPad(0, -36, 100, 6); addBoostPad(0, 36, 100, 6);
 
     function makeCar(bodyMaterial, hoodColor) {
       const car = new THREE.Group();
@@ -1687,8 +1689,8 @@
       updateModeIndicator();
     });
     function resetRound() {
-      Object.assign(carState, { x: -31, z: 0, y: 0, vx: 0, vz: 0, angle: Math.PI / 2, vy: 0, grounded: true, wallSide: 0, wallTimer: 0, jumpCount: 0, flipTimer: 0 });
-      Object.assign(opponentState, { x: 31, z: 0, y: 0, vx: 0, vz: 0, angle: -Math.PI / 2, vy: 0, grounded: true, wallSide: 0, wallTimer: 0 });
+      Object.assign(carState, { x: -46.5, z: 0, y: 0, vx: 0, vz: 0, angle: Math.PI / 2, vy: 0, grounded: true, wallSide: 0, wallTimer: 0, jumpCount: 0, flipTimer: 0 });
+      Object.assign(opponentState, { x: 46.5, z: 0, y: 0, vx: 0, vz: 0, angle: -Math.PI / 2, vy: 0, grounded: true, wallSide: 0, wallTimer: 0 });
       Object.assign(ballState, { x: 0, y: ballR, z: 0, vx: 0, vy: 0, vz: 0 });
       resetTeamBots();
       opponent.visible = gameMode !== 'free';
@@ -1756,15 +1758,15 @@
     function resetTeamBots() {
       const count = teamBotCount();
       teamBots.forEach(bot => {
-        const isBlue = bot.team === 'blue', lane = bot.slot === 0 ? -12 : 12;
-        Object.assign(bot.state, { x: isBlue ? -25 : 25, z: lane, y: 0, vx: 0, vz: 0, angle: isBlue ? Math.PI / 2 : -Math.PI / 2 });
+        const isBlue = bot.team === 'blue', lane = bot.slot === 0 ? -20 : 20;
+        Object.assign(bot.state, { x: isBlue ? -37.5 : 37.5, z: lane, y: 0, vx: 0, vz: 0, angle: isBlue ? Math.PI / 2 : -Math.PI / 2 });
         bot.boosting = false; bot.car.visible = bot.slot < count;
       });
     }
     function updateTeamBot(bot, dt) {
       const state = bot.state, isBlue = bot.team === 'blue';
-      const lane = bot.slot === 0 ? -5.5 : 5.5;
-      const defenderOffset = bot.slot === 1 ? (isBlue ? -11 : 11) : 0;
+      const lane = bot.slot === 0 ? -12 : 12;
+      const defenderOffset = bot.slot === 1 ? (isBlue ? -18 : 18) : 0;
       const targetX = THREE.MathUtils.clamp(ballState.x + defenderOffset, -W / 2 + 3, W / 2 - 3);
       const targetZ = THREE.MathUtils.clamp(ballState.z * .7 + lane * .28, -D / 2 + 2, D / 2 - 2);
       const toX = targetX - state.x, toZ = targetZ - state.z, distance = Math.hypot(toX, toZ);
@@ -1973,7 +1975,7 @@
         if (Math.abs(ballState.z) > D/2 - ballR) { ballState.z = Math.sign(ballState.z) * (D/2 - ballR); ballState.vz *= -.78; }
       }
       if (Math.abs(ballState.x) > W/2 - ballR) {
-        const inGoal = Math.abs(ballState.z) < goalHalf - ballR * .25 && ballState.y < 4.1;
+        const inGoal = Math.abs(ballState.z) < goalHalf - ballR * .25 && ballState.y < goalHeight - .1;
         if (inGoal && Math.sign(ballState.x) > 0) { blue++; scoreBlue.textContent = blue; earnCredits(30); message.textContent = 'GOAL! Blue scores! +30 credits'; celebrateGoal('blue'); ballState.x = W / 2 - ballR; ballState.y = ballR; ballState.vx = ballState.vy = ballState.vz = 0; goalPause = 2; }
         else if (inGoal && Math.sign(ballState.x) < 0) { orange++; scoreOrange.textContent = orange; message.textContent = 'Orange scores!'; celebrateGoal('orange'); ballState.x = -W / 2 + ballR; ballState.y = ballR; ballState.vx = ballState.vy = ballState.vz = 0; goalPause = 2; }
         else { ballState.x = Math.sign(ballState.x) * (W/2 - ballR); ballState.vx *= -.78; }
