@@ -405,7 +405,7 @@
     const settingsStorageKey = 'rocket-soccer-settings-v1';
     const qualityLights = [];
     const lowPowerDevice = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-    function addQualityLight(light) { qualityLights.push(light); light.visible = gameSettings.graphics === 'high'; return light; }
+    function addQualityLight(light) { qualityLights.push(light); light.visible = false; return light; }
     const defaultKeybinds = { forward: 'w', backward: 's', left: 'a', right: 'd', boost: ' ', jump: 'j', rumble: 'e' };
     let gameSettings = { graphics: lowPowerDevice ? 'performance' : 'high', cameraShake: true, classicRumble: 'off', mirrorRumble: 'off', freeRumble: 'HAYMAKER', keybinds: { ...defaultKeybinds } };
     try {
@@ -435,9 +435,11 @@
     }
     function applySettings() {
       const high = gameSettings.graphics === 'high';
-      renderer.setPixelRatio(high ? Math.min(devicePixelRatio, 1.35) : 1);
-      renderer.shadowMap.enabled = high;
-      qualityLights.forEach(light => light.visible = high);
+      // Keep the detailed materials and arena art, but skip expensive moving shadows and point lights.
+      // This keeps the Mac version smooth while the stadium still looks bright from emissive materials.
+      renderer.setPixelRatio(high ? 1 : .8);
+      renderer.shadowMap.enabled = false;
+      qualityLights.forEach(light => light.visible = false);
       renderer.setSize(innerWidth, innerHeight);
       updateSettingsButtons();
       try { localStorage.setItem(settingsStorageKey, JSON.stringify(gameSettings)); } catch { /* Settings work for this session. */ }
